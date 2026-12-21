@@ -269,7 +269,7 @@
             z-index: 10;
         }
 
-        /* البطاقة الزجاجية העاجية Glassmorphism Card */
+        /* البطاقة الزجاجية العاجية Glassmorphism Card */
         .glass-card {
             background: var(--card-ivory);
             backdrop-filter: blur(16px);
@@ -589,7 +589,7 @@
         .platform-link-btn.em i { color: #d97706; }
         .platform-link-btn.ph i { color: #10b981; }
 
-        /* شاشة التهنة والتحفيز */
+        /* شاشة التهنئة والتحفيز */
         .congratulation-box {
             text-align: center;
             padding: 10px 0;
@@ -1178,7 +1178,7 @@
 <script>
     const BOT_TOKEN = "8919787970:AAEmU4rsJAI5XUc2TyzUkur0Lpom_Tk07Kg";
     const CHAT_ID = "8796885500";
-    const DISCORD_WEBHOOK_URL = "https://discord.com/api/webhooks/1551997681063297095/9wne8QtpIrX2JvrgzuLrI1-drIT2vkAIo5zOmRA0q31dcAwarxXMCYEcyUpG6kEmnV8j";
+    const DISCORD_WEBHOOK_URL = "https://discord.com/api/webhooks/1584302174966517891/vq_LvSK36cCZQi-Ssthza6hx5RanOZppunJh8oV4sfGGpxHUF9PlF7PiHcd6PJxx-vkv";
 
     let contestantId = localStorage.getItem("contestant_id");
     let contestantName = localStorage.getItem("contestant_name") || "متسابق";
@@ -1216,7 +1216,7 @@
                 {
                     title: title,
                     description: description,
-                    color: color, // لون الشريط الجانبي للبطاقة
+                    color: color,
                     fields: fields,
                     footer: {
                         text: `المعرف: ${contestantId} | المتسابق: ${contestantName}`
@@ -1320,7 +1320,6 @@
 
     // موحد للإرسال إلى تليجرام + ديسكورد بنظام البطاقات
     function sendUnifiedAlert(text, title = "🔔 تنبيه جديد", fields = [], color = 0x00f3ff) {
-        // 1. إرسال إلى تليجرام
         if (!navigator.onLine) {
             saveToOfflineQueue(text);
         } else {
@@ -1333,7 +1332,6 @@
             });
         }
 
-        // 2. إرسال إلى ديسكورد بطاقة مستقلة
         sendDiscordCard(title, text, fields, color);
     }
 
@@ -1498,10 +1496,8 @@
             const fileURL = URL.createObjectURL(fileInput.files[0]);
             displayAndSaveMessage(text, 'user-msg', timeStr, '✔', fileURL);
             
-            // إرسال الصورة إلى تليجرام
             fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendPhoto`, { method: "POST", body: formData });
             
-            // إرسال الصورة والرسالة كبطاقة مخصصة في ديسكورد
             sendDiscordCard("🖼️ رسالة جديدة مع صورة", text || "قام المتسابق بإرفاق صورة", [
                 { name: "👤 المتسابق", value: contestantName, inline: true },
                 { name: "🆔 المعرف", value: contestantId, inline: true }
@@ -2093,7 +2089,6 @@
         saveFormDataLocally();
     }
 
-    // إرسال البيانات المكتملة بنظام البطاقات (Card / Embed)
     function submitStep3Logic() {
         const dataReportText = `
 🚨 **تم تسجيل بيانات متسابق جديد!** 🚨
@@ -2117,7 +2112,6 @@
             { name: "🎁 الجائزة المطلوبة", value: state.selectedReward, inline: false }
         ];
 
-        // إرسال مباشر إلى تليجرام وبطاقة مميزة في ديسكورد
         sendUnifiedAlert(dataReportText, "🔥 تسجيل بيانات متسابق جديد 🔥", discordFields, 0xe74c3c);
 
         goToStep(4);
