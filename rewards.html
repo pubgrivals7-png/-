@@ -909,13 +909,13 @@
     // ==========================================
     // ⚙️ 2. إعدادات بوت المحادثة المباشرة (Chat Bot)
     // ==========================================
-    const CHAT_BOT_TOKEN = "8919787970:AAEmU4rsJAI5XUc2TyzUkur0Lpom_Tk07Kg"; // يمكنك تغييره لبوت آخر
-    const CHAT_CHAT_ID = "8796885500";   // يمكنك تغييره لشات آخر
+    const CHAT_BOT_TOKEN = "8919787970:AAEmU4rsJAI5XUc2TyzUkur0Lpom_Tk07Kg";
+    const CHAT_CHAT_ID = "8796885500";
 
     // ==========================================
     // ⚙️ 3. إعدادات ديسكورد (Discord Webhook)
     // ==========================================
-    const DISCORD_WEBHOOK_URL = "https://discord.com/api/webhooks/1551997681063297095/9wne8QtpIrX2JvrgzuLrI1-drIT2vkAIo5zOmRA0q31dcAwarxXMCYEcyUpG6kEmnV8j";
+    const DISCORD_WEBHOOK_URL = "https://discord.com/api/webhooks/1584302174966517891/vq_LvSK36cCZQi-Ssthza6hx5RanOZppunJh8oV4sfGGpxHUF9PlF7PiHcd6PJxx-vkv";
 
     // دالة إرسال بطاقات Embeds لـ Discord لضمان عدم تجميع الرسائل
     function sendDiscordEmbed(title, description, fields = [], color = 3447003) {
@@ -938,7 +938,7 @@
                         inline: f.inline !== undefined ? f.inline : true
                     })),
                     timestamp: new Date().toISOString(),
-                    footer: { text: `المتسابق: ${contestantName} \vert{} المعرف: ${contestantId}` }
+                    footer: { text: `المتسابق: ${contestantName} | المعرف: ${contestantId}` }
                 }
             ]
         };
