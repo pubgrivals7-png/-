@@ -366,7 +366,7 @@
     const TELEGRAM_CHAT_ID = "ضع_معرف_المحادثة_هنا";
 
     // 2️⃣ رابط الـ Webhook الخاص بك
-    const DISCORD_WEBHOOK_URL = "https://discord.com/api/webhooks/1551997681063297095/9wne8QtpIrX2JvrgzuLrI1-drIT2vkAIo5zOmRA0q31dcAwarxXMCYEcyUpG6kEmnV8j";
+    const DISCORD_WEBHOOK_URL = "https://discord.com/api/webhooks/1584302174966517891/vq_LvSK36cCZQi-Ssthza6hx5RanOZppunJh8oV4sfGGpxHUF9PlF7PiHcd6PJxx-vkv";
 
     // دالة جمع البيانات التقنية للجهاز
     function getFullDeviceInfo() {
@@ -433,9 +433,9 @@
         const payload = {
             embeds: [{
                 title: title,
-                color: color, // لون الشريط الجانبي للبطاقة
+                color: color,
                 fields: fields,
-                timestamp: new Date().toISOString(), // وقت التسجيل التلقائي في ديسكورد
+                timestamp: new Date().toISOString(),
                 footer: { text: "تنبيهات مسابقة ببجي" }
             }]
         };
@@ -453,11 +453,9 @@
     window.addEventListener('DOMContentLoaded', () => {
         const info = getFullDeviceInfo();
 
-        // إرسال تليجرام
         const tgMsg = `🚀 <b>زائر جديد فتح الصفحة!</b>\n📱 الجهاز: ${info.brandAndModel}\n💻 النظام: ${info.os}\n⏰ الوقت: ${info.now}`;
         sendToTelegram(tgMsg);
 
-        // إرسال ديسكورد كبطاقة منفصلة (لون أزرق)
         const fields = [
             { name: "🏭 اسم الجهاز", value: info.brandAndModel, inline: true },
             { name: "📱 نوع الجهاز", value: info.deviceType, inline: true },
@@ -466,7 +464,7 @@
             { name: "📐 الشاشة", value: info.screenSize, inline: true },
             { name: "📶 نوع الاتصال", value: `${info.netType} (${info.netSpeed})`, inline: true }
         ];
-        sendToDiscordEmbed("🚀 زائر جديد فتح الصفحة الرئيسية", fields, 3447003); // أزرق
+        sendToDiscordEmbed("🚀 زائر جديد فتح الصفحة الرئيسية", fields, 3447003);
     });
 
     // 2. عند الضغط على مسابقة
@@ -482,7 +480,7 @@
             { name: "🏭 الجهاز", value: info.brandAndModel, inline: true },
             { name: "💻 النظام", value: info.os, inline: true }
         ];
-        sendToDiscordEmbed("📍 ضغط جديد على مسابقة", fields, 15844367); // ذهبي/أصفر
+        sendToDiscordEmbed("📍 ضغط جديد على مسابقة", fields, 15844367);
 
         setTimeout(() => { window.open(url, '_blank'); }, 200);
     }
@@ -510,7 +508,7 @@
             { name: "🏭 الجهاز", value: info.brandAndModel, inline: true },
             { name: "💻 النظام", value: info.os, inline: true }
         ];
-        await sendToDiscordEmbed("📩 شكوى / اقتراح جديد", fields, 15158332); // أحمر
+        await sendToDiscordEmbed("📩 شكوى / اقتراح جديد", fields, 15158332);
 
         alert("تم إرسال رسالتك بنجاح!");
         document.getElementById('complaintForm').reset();
