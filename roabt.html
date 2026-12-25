@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بن حواء | @ben_hawa</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-dark: #070b14;
+            --bg-card: rgba(17, 25, 43, 0.78);
+            --bg-card-hover: rgba(25, 37, 63, 0.92);
+            --border-subtle: rgba(255, 255, 255, 0.09);
+            --border-glow: rgba(249, 115, 22, 0.45);
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --mabrook-orange: #ff5a00;
+            --mabrook-amber: #ff9a3c;
+            --tiktok-pink: #ff0050;
+            --tiktok-cyan: #00f2fe;
+            --whatsapp-green: #25d366;
+            --facebook-blue: #1877f2;
+            --snap-yellow: #fffc00;
+            --insta-pink: #e1306c;
+            --x-white: #ffffff;
+            --radius-xl: 24px;
+            --radius-lg: 18px;
+            --radius-md: 14px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            min-height: 100vh;
+            background-color: var(--bg-dark);
+            color: var(--text-primary);
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 36px 16px 64px;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* إضاءات خلفية فخمة */
+        .ambient-bg {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            background:
+                radial-gradient(circle at 15% 12%, rgba(255, 90, 0, 0.16), transparent 42%),
+                radial-gradient(circle at 88% 22%, rgba(0, 242, 254, 0.09), transparent 38%),
+                radial-gradient(circle at 50% 92%, rgba(24, 119, 242, 0.12), transparent 48%);
+        }
+
+        .grid-overlay {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.18;
+            background-image:
+                linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+            background-size: 36px 36px;
+            mask-image: radial-gradient(circle at center, black 35%, transparent 88%);
+        }
+
+        .page-wrapper {
+            width: 100%;
+            max-width: 560px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* الهوية الشخصية */
+        .profile-header {
+            text-align: center;
+            margin-bottom: 26px;
+            padding: 28px 22px 24px;
+            border-radius: var(--radius-xl);
+            background: linear-gradient(160deg, rgba(24, 35, 58, 0.85), rgba(11, 17, 30, 0.92));
+            border: 1px solid var(--border-subtle);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+            backdrop-filter: blur(16px);
+        }
+
+        .avatar-ring {
+            width: 92px;
+            height: 92px;
+            margin: 0 auto 14px;
+            padding: 3px;
+            border-radius: 28px;
+            background: linear-gradient(135deg, var(--mabrook-orange), var(--tiktok-pink), var(--tiktok-cyan));
+            box-shadow: 0 12px 30px rgba(255, 90, 0, 0.25);
+        }
+
+        .avatar-inner {
+            width: 100%;
+            height: 100%;
+            border-radius: 25px;
+            background: #0b111e;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: 900;
+            color: #fff;
+            letter-spacing: 0.5px;
+        }
+
+        .profile-name {
+            font-size: 1.85rem;
+            font-weight: 900;
+            letter-spacing: -0.3px;
+            margin-bottom: 6px;
+            background: linear-gradient(90deg, #ffffff, #ffd7ba, #ffffff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .profile-handle {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #e2e8f0;
+            font-size: 0.92rem;
+            font-weight: 700;
+            direction: ltr;
+        }
+
+        .profile-subtitle {
+            margin-top: 12px;
+            color: var(--text-secondary);
+            font-size: 0.92rem;
+            line-height: 1.6;
+        }
+
+        /* بطاقة مبروك المميزة */
+        .mabrook-feature {
+            background: linear-gradient(155deg, rgba(255, 90, 0, 0.14), rgba(17, 25, 43, 0.92) 45%);
+            border: 1px solid var(--border-glow);
+            border-radius: var(--radius-xl);
+            padding: 20px;
+            margin-bottom: 22px;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.38);
+            backdrop-filter: blur(14px);
+        }
+
+        .mabrook-top {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .mabrook-logo-box {
+            width: 82px;
+            height: 82px;
+            flex-shrink: 0;
+            border-radius: 22px;
+            background: #05070c;
+            border: 1px solid rgba(255, 90, 0, 0.45);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(255, 90, 0, 0.22);
+        }
+
+        .mabrook-logo-box svg {
+            width: 68px;
+            height: 36px;
+        }
+
+        .mabrook-logo-tag {
+            font-size: 0.62rem;
+            font-weight: 800;
+            color: var(--mabrook-amber);
+            letter-spacing: 0.4px;
+            margin-top: 2px;
+        }
+
+        .mabrook-meta {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .mabrook-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.74rem;
+            font-weight: 700;
+            color: var(--mabrook-amber);
+            background: rgba(255, 90, 0, 0.14);
+            border: 1px solid rgba(255, 90, 0, 0.28);
+            padding: 3px 10px;
+            border-radius: 999px;
+            margin-bottom: 6px;
+        }
+
+        .mabrook-title {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 3px;
+        }
+
+        .mabrook-user {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            direction: ltr;
+            text-align: right;
+        }
+
+        .mabrook-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 16px;
+        }
+
+        .btn-mabrook-primary,
+        .btn-mabrook-download {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 13px 14px;
+            border-radius: var(--radius-md);
+            font-size: 0.92rem;
+            font-weight: 800;
+            text-decoration: none;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+        }
+
+        .btn-mabrook-primary {
+            background: linear-gradient(135deg, var(--mabrook-orange), #ff7b00);
+            color: #fff;
+            box-shadow: 0 10px 24px rgba(255, 90, 0, 0.32);
+        }
+
+        .btn-mabrook-download {
+            background: rgba(255, 255, 255, 0.06);
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+        }
+
+        .btn-mabrook-primary:hover,
+        .btn-mabrook-download:hover {
+            transform: translateY(-2px);
+        }
+
+        /* عناوين الأقسام */
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.95rem;
+            font-weight: 800;
+            color: #cbd5e1;
+            margin: 22px 4px 12px;
+        }
+
+        .section-title::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(to left, rgba(255, 255, 255, 0.14), transparent);
+        }
+
+        /* قائمة الروابط */
+        .links-list {
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+        }
+
+        .link-card {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 15px 16px;
+            border-radius: var(--radius-lg);
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            text-decoration: none;
+            color: var(--text-primary);
+            backdrop-filter: blur(12px);
+            transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .link-card.active-link:hover {
+            transform: translateY(-3px);
+            background: var(--bg-card-hover);
+            border-color: rgba(255, 255, 255, 0.24);
+            box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35);
+        }
+
+        .link-card.empty-slot {
+            opacity: 0.72;
+            cursor: default;
+            border-style: dashed;
+            border-color: rgba(255, 255, 255, 0.14);
+        }
+
+        .link-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.35rem;
+            flex-shrink: 0;
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        .icon-tiktok {
+            background: #05070c;
+            color: #fff;
+            text-shadow: 2px 0 var(--tiktok-pink), -2px 0 var(--tiktok-cyan);
+        }
+
+        .icon-whatsapp {
+            background: rgba(37, 211, 102, 0.14);
+            color: var(--whatsapp-green);
+        }
+
+        .icon-facebook {
+            background: rgba(24, 119, 242, 0.15);
+            color: #4ea1ff;
+        }
+
+        .icon-snapchat {
+            background: rgba(255, 252, 0, 0.12);
+            color: var(--snap-yellow);
+        }
+
+        .icon-instagram {
+            background: rgba(225, 48, 108, 0.15);
+            color: #ff6b9d;
+        }
+
+        .icon-x {
+            background: rgba(255, 255, 255, 0.12);
+            color: var(--x-white);
+        }
+
+        .icon-extra {
+            background: rgba(148, 163, 184, 0.1);
+            color: #64748b;
+        }
+
+        .link-content {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .link-label {
+            font-size: 1rem;
+            font-weight: 800;
+            color: #fff;
+            min-height: 1.3em;
+        }
+
+        .link-note {
+            font-size: 0.82rem;
+            color: var(--text-secondary);
+            margin-top: 2px;
+        }
+
+        .link-arrow {
+            color: var(--text-secondary);
+            font-size: 0.92rem;
+            transition: transform 0.2s ease;
+        }
+
+        .link-card.active-link:hover .link-arrow {
+            transform: translateX(-4px);
+            color: #fff;
+        }
+
+        .footer-note {
+            text-align: center;
+            margin-top: 32px;
+            font-size: 0.8rem;
+            color: #64748b;
+        }
+
+        @media (max-width: 480px) {
+            .mabrook-actions {
+                grid-template-columns: 1fr;
+            }
+            .profile-name {
+                font-size: 1.55rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="ambient-bg"></div>
+    <div class="grid-overlay"></div>
+
+    <main class="page-wrapper">
+        <!-- الهوية -->
+        <section class="profile-header">
+            <div class="avatar-ring">
+                <div class="avatar-inner">BH</div>
+            </div>
+            <h1 class="profile-name">بن حواء</h1>
+            <div class="profile-handle">
+                <i class="fa-solid fa-at"></i>
+                <span>ben_hawa</span>
+            </div>
+            <p class="profile-subtitle">منصاتي الرسمية وروابط التواصل المباشرة</p>
+        </section>
+
+        <!-- بطاقة منصة مبروك -->
+        <section class="mabrook-feature" aria-label="منصة مبروك">
+            <div class="mabrook-top">
+                <div class="mabrook-logo-box" title="Mabrook">
+                    <!-- شعار مستوحى من هوية مبروك المرفقة -->
+                    <svg viewBox="0 0 120 56" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <circle cx="11" cy="24" r="3" fill="#ff5a00"/>
+                        <circle cx="18" cy="18" r="2.2" fill="#ff7b00"/>
+                        <circle cx="18" cy="33" r="4" fill="#ff5a00"/>
+                        <circle cx="10" cy="40" r="2.3" fill="#ff9a3c"/>
+                        <path d="M26 42V17C26 13.5 31.5 13.5 33.5 17L41 31L48.5 17C50.5 13.5 56 13.5 56 17V42" stroke="#ff5a00" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <text x="63" y="37" fill="#ff6a00" font-family="Tajawal, sans-serif" font-size="22" font-weight="900">abrook</text>
+                    </svg>
+                    <span class="mabrook-logo-tag">MABROOK</span>
+                </div>
+                <div class="mabrook-meta">
+                    <div class="mabrook-badge">
+                        <i class="fa-solid fa-bolt"></i>
+                        <span>حساب رسمي</span>
+                    </div>
+                    <div class="mabrook-title">منصة مبروك</div>
+                    <div class="mabrook-user">@ben_hawa</div>
+                </div>
+            </div>
+
+            <div class="mabrook-actions">
+                <a id="mabrookProfileLink" class="btn-mabrook-primary" target="_blank" rel="noopener noreferrer">
+                    <i class="fa-solid fa-user-check"></i>
+                    <span>حسابي في مبروك</span>
+                </a>
+                <a id="mabrookDownloadLink" class="btn-mabrook-download" target="_blank" rel="noopener noreferrer">
+                    <i class="fa-solid fa-download"></i>
+                    <span>تحميل تطبيق مبروك</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- الحسابات الرئيسية -->
+        <div class="section-title">
+            <i class="fa-solid fa-share-nodes"></i>
+            <span>المنصات والتواصل</span>
+        </div>
+        <section class="links-list" id="mainLinks"></section>
+
+        <!-- خانات إضافية فارغة للتعديل من الملف -->
+        <div class="section-title">
+            <i class="fa-solid fa-layer-group"></i>
+            <span>منصات ومواقع إضافية</span>
+        </div>
+        <section class="links-list" id="extraLinks"></section>
+
+        <footer class="footer-note">بن حواء · ben_hawa</footer>
+    </main>
+
+    <script>
+        /**
+         * ملف إعداد الروابط الداخلي:
+         * عدّل الأسماء والروابط من هنا فقط (لا يوجد تعديل من داخل الصفحة).
+         * اترك url فارغاً "" لإبقاء الخانة فارغة وواضحة.
+         */
+        const SITE_CONFIG = {
+            mabrook: {
+                profileUrl: "https://mabrook.onelink.me/9jCj?pid=user_share&c=profile&af_xp=social&deep_link_value=p%2Fben_hawa&deep_link_sub1=profile&deep_link_sub2=01a2a1a5-d617-7f06-afff-3e0d5a7f0d26&af_web_dp=https%3A%2F%2Fmabrook.ai%2Fp%2Fben_hawa",
+                downloadUrl: "https://mabrook.onelink.me/9jCj?pid=af_app_invites&c=referral&af_xp=referral&deep_link_value=r%2FBE8YKE&deep_link_sub1=referral&deep_link_sub2=01a2a1a5-d617-7f06-afff-3e0d5a7f0d26&af_web_dp=https%3A%2F%2Fmabrook.ai%2Fr%2FBE8YKE"
+            },
+            mainPlatforms: [
+                {
+                    label: "تيك توك",
+                    note: "@ben_hawa",
+                    iconClass: "fa-brands fa-tiktok",
+                    iconStyle: "icon-tiktok",
+                    url: "https://www.tiktok.com/@ben_hawa?_r=1&_t=ZS-9CWn85GcS4S"
+                },
+                {
+                    label: "واتساب",
+                    note: "تواصل مباشر",
+                    iconClass: "fa-brands fa-whatsapp",
+                    iconStyle: "icon-whatsapp",
+                    url: "https://wa.me/967777876284"
+                },
+                {
+                    label: "فيسبوك",
+                    note: "صفحتي على فيسبوك",
+                    iconClass: "fa-brands fa-facebook-f",
+                    iconStyle: "icon-facebook",
+                    url: "https://www.facebook.com/share/p/1NSGUnyiDB/"
+                },
+                {
+                    label: "سناب شات",
+                    note: "",
+                    iconClass: "fa-brands fa-snapchat",
+                    iconStyle: "icon-snapchat",
+                    url: ""
+                },
+                {
+                    label: "انستغرام",
+                    note: "",
+                    iconClass: "fa-brands fa-instagram",
+                    iconStyle: "icon-instagram",
+                    url: ""
+                },
+                {
+                    label: "إكس (X)",
+                    note: "",
+                    iconClass: "fa-brands fa-x-twitter",
+                    iconStyle: "icon-x",
+                    url: ""
+                }
+            ],
+            extraSlots: [
+                { label: "", note: "", iconClass: "fa-solid fa-link", iconStyle: "icon-extra", url: "" },
+                { label: "", note: "", iconClass: "fa-solid fa-globe", iconStyle: "icon-extra", url: "" },
+                { label: "", note: "", iconClass: "fa-solid fa-plus", iconStyle: "icon-extra", url: "" },
+                { label: "", note: "", iconClass: "fa-solid fa-plus", iconStyle: "icon-extra", url: "" }
+            ]
+        };
+
+        // ربط روابط مبروك
+        document.getElementById("mabrookProfileLink").href = SITE_CONFIG.mabrook.profileUrl;
+        document.getElementById("mabrookDownloadLink").href = SITE_CONFIG.mabrook.downloadUrl;
+
+        function renderSlots(containerId, items) {
+            const container = document.getElementById(containerId);
+            container.innerHTML = "";
+
+            items.forEach((item) => {
+                const hasUrl = Boolean(item.url && item.url.trim() !== "");
+                const el = document.createElement(hasUrl ? "a" : "div");
+                el.className = `link-card ${hasUrl ? "active-link" : "empty-slot"}`;
+
+                if (hasUrl) {
+                    el.href = item.url;
+                    el.target = "_blank";
+                    el.rel = "noopener noreferrer";
+                }
+
+                const labelHtml = item.label
+                    ? `<div class="link-label">${item.label}</div>`
+                    : `<div class="link-label"></div>`;
+
+                const noteHtml = item.note
+                    ? `<div class="link-note">${item.note}</div>`
+                    : "";
+
+                const arrowHtml = hasUrl
+                    ? `<i class="fa-solid fa-arrow-up-left link-arrow"></i>`
+                    : "";
+
+                el.innerHTML = `
+                    <div class="link-icon ${item.iconStyle || "icon-extra"}">
+                        <i class="${item.iconClass || "fa-solid fa-link"}"></i>
+                    </div>
+                    <div class="link-content">
+                        ${labelHtml}
+                        ${noteHtml}
+                    </div>
+                    ${arrowHtml}
+                `;
+
+                container.appendChild(el);
+            });
+        }
+
+        renderSlots("mainLinks", SITE_CONFIG.mainPlatforms);
+        renderSlots("extraLinks", SITE_CONFIG.extraSlots);
+    </script>
+</body>
+</html>
+
