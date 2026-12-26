@@ -4,6 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>بن حواء | @ben_hawa</title>
+    <meta name="description" content="بن حواء - جميع الحسابات الرسمية وروابط التواصل في مكان واحد">
+
+    <!-- Open Graph لمعاينة جميلة عند المشاركة -->
+    <meta property="og:title" content="بن حواء | @ben_hawa">
+    <meta property="og:description" content="المنصات الرسمية وروابط التواصل المباشرة">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://pubgrivals7-png.github.io/-/roabt.html">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,23 +19,18 @@
 
     <style>
         :root {
-            --bg-dark: #070b14;
-            --bg-card: rgba(17, 25, 43, 0.78);
-            --bg-card-hover: rgba(25, 37, 63, 0.92);
-            --border-subtle: rgba(255, 255, 255, 0.09);
-            --border-glow: rgba(249, 115, 22, 0.45);
-            --text-primary: #f8fafc;
-            --text-secondary: #94a3b8;
+            --bg-dark: #060911;
+            --bg-surface: rgba(14, 21, 37, 0.82);
+            --bg-surface-hover: rgba(22, 33, 56, 0.94);
+            --border-subtle: rgba(255, 255, 255, 0.08);
+            --gold: #e8c37a;
+            --gold-deep: #b88933;
+            --gold-soft: rgba(232, 195, 122, 0.16);
             --mabrook-orange: #ff5a00;
             --mabrook-amber: #ff9a3c;
-            --tiktok-pink: #ff0050;
-            --tiktok-cyan: #00f2fe;
-            --whatsapp-green: #25d366;
-            --facebook-blue: #1877f2;
-            --snap-yellow: #fffc00;
-            --insta-pink: #e1306c;
-            --x-white: #ffffff;
-            --radius-xl: 24px;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --radius-xl: 26px;
             --radius-lg: 18px;
             --radius-md: 14px;
         }
@@ -48,20 +50,21 @@
             display: flex;
             justify-content: center;
             align-items: flex-start;
-            padding: 36px 16px 64px;
+            padding: 20px 16px 64px;
             overflow-x: hidden;
             position: relative;
         }
 
+        /* خلفية إضاءة خفيفة + شبكة طبوغرافية هادئة */
         .ambient-bg {
             position: fixed;
             inset: 0;
             pointer-events: none;
             z-index: 0;
             background:
-                radial-gradient(circle at 15% 12%, rgba(255, 90, 0, 0.16), transparent 42%),
-                radial-gradient(circle at 88% 22%, rgba(0, 242, 254, 0.09), transparent 38%),
-                radial-gradient(circle at 50% 92%, rgba(24, 119, 242, 0.12), transparent 48%);
+                radial-gradient(circle at 12% 10%, rgba(232, 195, 122, 0.12), transparent 42%),
+                radial-gradient(circle at 88% 18%, rgba(255, 90, 0, 0.12), transparent 36%),
+                radial-gradient(circle at 50% 95%, rgba(56, 189, 248, 0.09), transparent 46%);
         }
 
         .grid-overlay {
@@ -69,12 +72,70 @@
             inset: 0;
             pointer-events: none;
             z-index: 0;
-            opacity: 0.18;
+            opacity: 0.16;
             background-image:
                 linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
                 linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
-            background-size: 36px 36px;
-            mask-image: radial-gradient(circle at center, black 35%, transparent 88%);
+            background-size: 38px 38px;
+            mask-image: radial-gradient(circle at center, black 35%, transparent 90%);
+        }
+
+        /* شاشة الترحيب (Splash Screen) */
+        .splash-screen {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: radial-gradient(circle at center, #0e1628 0%, #05080f 75%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            transition: opacity 0.55s ease, visibility 0.55s ease;
+        }
+
+        .splash-screen.hide {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .splash-emblem {
+            width: 96px;
+            height: 96px;
+            animation: splashPulse 1.4s ease-in-out infinite alternate;
+        }
+
+        .splash-title {
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: var(--gold);
+            letter-spacing: 0.5px;
+        }
+
+        .splash-bar {
+            width: 120px;
+            height: 3px;
+            border-radius: 99px;
+            background: rgba(255, 255, 255, 0.1);
+            overflow: hidden;
+        }
+
+        .splash-bar span {
+            display: block;
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--gold-deep), var(--gold), var(--mabrook-orange));
+            animation: splashLoad 1.05s ease forwards;
+        }
+
+        @keyframes splashPulse {
+            from { transform: scale(0.96); filter: drop-shadow(0 0 8px rgba(232,195,122,0.2)); }
+            to   { transform: scale(1.03); filter: drop-shadow(0 0 22px rgba(232,195,122,0.45)); }
+        }
+
+        @keyframes splashLoad {
+            to { width: 100%; }
         }
 
         .page-wrapper {
@@ -84,47 +145,110 @@
             z-index: 1;
         }
 
+        /* شريط التحكم العلوي (اللغة + QR + مشاركة) */
+        .top-toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .toolbar-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tool-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 8px 13px;
+            border-radius: 999px;
+            border: 1px solid var(--border-subtle);
+            background: rgba(14, 21, 37, 0.78);
+            color: #e2e8f0;
+            font-size: 0.84rem;
+            font-weight: 700;
+            cursor: pointer;
+            backdrop-filter: blur(12px);
+            transition: transform 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+        }
+
+        .tool-btn:hover {
+            transform: translateY(-1px);
+            border-color: rgba(232, 195, 122, 0.45);
+            color: var(--gold);
+        }
+
+        /* بطاقة الهوية مع غلاف خفيف مرسوم */
         .profile-header {
             text-align: center;
-            margin-bottom: 26px;
-            padding: 28px 22px 24px;
+            margin-bottom: 22px;
             border-radius: var(--radius-xl);
-            background: linear-gradient(160deg, rgba(24, 35, 58, 0.85), rgba(11, 17, 30, 0.92));
-            border: 1px solid var(--border-subtle);
-            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+            overflow: hidden;
+            background: linear-gradient(165deg, rgba(20, 29, 49, 0.9), rgba(9, 14, 26, 0.95));
+            border: 1px solid rgba(232, 195, 122, 0.22);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
             backdrop-filter: blur(16px);
         }
 
-        .avatar-ring {
-            width: 92px;
+        .profile-cover {
             height: 92px;
-            margin: 0 auto 14px;
-            padding: 3px;
-            border-radius: 28px;
-            background: linear-gradient(135deg, var(--mabrook-orange), var(--tiktok-pink), var(--tiktok-cyan));
-            box-shadow: 0 12px 30px rgba(255, 90, 0, 0.25);
+            position: relative;
+            background:
+                radial-gradient(circle at 20% 50%, rgba(232, 195, 122, 0.25), transparent 55%),
+                radial-gradient(circle at 80% 40%, rgba(255, 90, 0, 0.22), transparent 55%),
+                linear-gradient(120deg, #0b1326, #131c31, #0b1120);
+            border-bottom: 1px solid rgba(232, 195, 122, 0.16);
         }
 
-        .avatar-inner {
+        .cover-wave {
+            position: absolute;
+            inset: 0;
             width: 100%;
             height: 100%;
-            border-radius: 25px;
-            background: #0b111e;
+            opacity: 0.4;
+        }
+
+        .profile-body {
+            padding: 0 22px 26px;
+            margin-top: -48px;
+            position: relative;
+        }
+
+        .logo-emblem-wrap {
+            width: 98px;
+            height: 98px;
+            margin: 0 auto 12px;
+            border-radius: 50%;
+            padding: 4px;
+            background: linear-gradient(135deg, var(--gold), var(--gold-deep), #1e293b);
+            box-shadow: 0 14px 35px rgba(0, 0, 0, 0.6), 0 0 24px rgba(232, 195, 122, 0.2);
+        }
+
+        .logo-emblem-inner {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: #070c17;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 2rem;
-            font-weight: 900;
-            color: #fff;
-            letter-spacing: 0.5px;
+            overflow: hidden;
+        }
+
+        .logo-emblem-inner svg {
+            width: 100%;
+            height: 100%;
         }
 
         .profile-name {
             font-size: 1.85rem;
             font-weight: 900;
-            letter-spacing: -0.3px;
             margin-bottom: 6px;
-            background: linear-gradient(90deg, #ffffff, #ffd7ba, #ffffff);
+            background: linear-gradient(90deg, #ffffff, var(--gold), #ffffff);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
@@ -132,32 +256,74 @@
         .profile-handle {
             display: inline-flex;
             align-items: center;
-            gap: 8px;
-            padding: 6px 14px;
+            gap: 6px;
+            padding: 5px 14px;
             border-radius: 999px;
-            background: rgba(255, 255, 255, 0.06);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            color: #e2e8f0;
-            font-size: 0.92rem;
+            background: rgba(232, 195, 122, 0.08);
+            border: 1px solid rgba(232, 195, 122, 0.25);
+            color: var(--gold);
+            font-size: 0.9rem;
             font-weight: 700;
             direction: ltr;
         }
 
         .profile-subtitle {
-            margin-top: 12px;
+            margin-top: 10px;
             color: var(--text-secondary);
             font-size: 0.92rem;
             line-height: 1.6;
         }
 
+        /* فاصل بصري مستوحى من الخرائط والموجات */
+        .wave-divider {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 24px 2px 14px;
+        }
+
+        .divider-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.92rem;
+            font-weight: 800;
+            color: #e2e8f0;
+            white-space: nowrap;
+        }
+
+        .divider-label i {
+            color: var(--gold);
+            font-size: 0.9rem;
+        }
+
+        .divider-wave-line {
+            flex: 1;
+            height: 14px;
+            opacity: 0.65;
+        }
+
+        /* بطاقة مبروك المميزة */
         .mabrook-feature {
-            background: linear-gradient(155deg, rgba(255, 90, 0, 0.14), rgba(17, 25, 43, 0.92) 45%);
-            border: 1px solid var(--border-glow);
+            background: linear-gradient(155deg, rgba(255, 90, 0, 0.14), rgba(14, 21, 37, 0.92) 48%);
+            border: 1px solid rgba(255, 90, 0, 0.42);
             border-radius: var(--radius-xl);
             padding: 20px;
-            margin-bottom: 22px;
+            margin-bottom: 8px;
             box-shadow: 0 20px 45px rgba(0, 0, 0, 0.38);
             backdrop-filter: blur(14px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .mabrook-feature::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            inset-inline-start: 0;
+            width: 4px;
+            background: linear-gradient(180deg, var(--mabrook-orange), var(--mabrook-amber));
         }
 
         .mabrook-top {
@@ -167,8 +333,8 @@
         }
 
         .mabrook-logo-box {
-            width: 82px;
-            height: 82px;
+            width: 78px;
+            height: 78px;
             flex-shrink: 0;
             border-radius: 22px;
             background: #05070c;
@@ -177,21 +343,19 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            position: relative;
-            overflow: hidden;
-            box-shadow: 0 10px 25px rgba(255, 90, 0, 0.22);
+            box-shadow: 0 10px 25px rgba(255, 90, 0, 0.2);
         }
 
         .mabrook-logo-box svg {
-            width: 68px;
-            height: 36px;
+            width: 64px;
+            height: 34px;
         }
 
         .mabrook-logo-tag {
-            font-size: 0.62rem;
+            font-size: 0.6rem;
             font-weight: 800;
             color: var(--mabrook-amber);
-            letter-spacing: 0.4px;
+            letter-spacing: 0.5px;
             margin-top: 2px;
         }
 
@@ -218,14 +382,14 @@
             font-size: 1.15rem;
             font-weight: 800;
             color: #fff;
-            margin-bottom: 3px;
+            margin-bottom: 2px;
         }
 
         .mabrook-user {
-            font-size: 0.88rem;
+            font-size: 0.86rem;
             color: var(--text-secondary);
             direction: ltr;
-            text-align: right;
+            display: inline-block;
         }
 
         .mabrook-actions {
@@ -241,18 +405,18 @@
             align-items: center;
             justify-content: center;
             gap: 8px;
-            padding: 13px 14px;
+            padding: 12px 14px;
             border-radius: var(--radius-md);
-            font-size: 0.92rem;
+            font-size: 0.9rem;
             font-weight: 800;
             text-decoration: none;
-            transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
         }
 
         .btn-mabrook-primary {
             background: linear-gradient(135deg, var(--mabrook-orange), #ff7b00);
             color: #fff;
-            box-shadow: 0 10px 24px rgba(255, 90, 0, 0.32);
+            box-shadow: 0 10px 24px rgba(255, 90, 0, 0.3);
         }
 
         .btn-mabrook-download {
@@ -266,23 +430,7 @@
             transform: translateY(-2px);
         }
 
-        .section-title {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 0.95rem;
-            font-weight: 800;
-            color: #cbd5e1;
-            margin: 22px 4px 12px;
-        }
-
-        .section-title::after {
-            content: "";
-            flex: 1;
-            height: 1px;
-            background: linear-gradient(to left, rgba(255, 255, 255, 0.14), transparent);
-        }
-
+        /* قائمة البطاقات ذات الشريط اللوني الرفيع */
         .links-list {
             display: flex;
             flex-direction: column;
@@ -290,79 +438,62 @@
         }
 
         .link-card {
+            --accent: var(--gold);
             display: flex;
             align-items: center;
             gap: 14px;
-            padding: 15px 16px;
+            padding: 14px 16px;
+            padding-inline-start: 18px;
             border-radius: var(--radius-lg);
-            background: var(--bg-card);
+            background: var(--bg-surface);
             border: 1px solid var(--border-subtle);
             text-decoration: none;
             color: var(--text-primary);
             backdrop-filter: blur(12px);
+            position: relative;
+            overflow: hidden;
             transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
         }
 
+        /* الشريط اللوني الرفيع على حافة كل بطاقة */
+        .link-card::before {
+            content: "";
+            position: absolute;
+            top: 8px;
+            bottom: 8px;
+            inset-inline-start: 0;
+            width: 3.5px;
+            border-radius: 99px;
+            background: var(--accent);
+            opacity: 0.9;
+        }
+
         .link-card.active-link:hover {
-            transform: translateY(-3px);
-            background: var(--bg-card-hover);
-            border-color: rgba(255, 255, 255, 0.24);
+            transform: translateY(-2.5px);
+            background: var(--bg-surface-hover);
+            border-color: rgba(255, 255, 255, 0.2);
             box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35);
         }
 
         .link-card.empty-slot {
-            opacity: 0.72;
+            --accent: rgba(148, 163, 184, 0.4);
+            opacity: 0.65;
             cursor: default;
             border-style: dashed;
-            border-color: rgba(255, 255, 255, 0.14);
         }
 
         .link-icon {
-            width: 48px;
-            height: 48px;
-            border-radius: 15px;
+            width: 46px;
+            height: 46px;
+            border-radius: 14px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.35rem;
+            font-size: 1.3rem;
             flex-shrink: 0;
-            background: rgba(255, 255, 255, 0.06);
-        }
-
-        .icon-tiktok {
-            background: #05070c;
-            color: #fff;
-            text-shadow: 2px 0 var(--tiktok-pink), -2px 0 var(--tiktok-cyan);
-        }
-
-        .icon-whatsapp {
-            background: rgba(37, 211, 102, 0.14);
-            color: var(--whatsapp-green);
-        }
-
-        .icon-facebook {
-            background: rgba(24, 119, 242, 0.15);
-            color: #4ea1ff;
-        }
-
-        .icon-snapchat {
-            background: rgba(255, 252, 0, 0.12);
-            color: var(--snap-yellow);
-        }
-
-        .icon-instagram {
-            background: rgba(225, 48, 108, 0.15);
-            color: #ff6b9d;
-        }
-
-        .icon-x {
-            background: rgba(255, 255, 255, 0.12);
-            color: var(--x-white);
-        }
-
-        .icon-extra {
-            background: rgba(148, 163, 184, 0.1);
-            color: #64748b;
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--accent);
+            border: 1px solid rgba(255, 255, 255, 0.06);
         }
 
         .link-content {
@@ -371,32 +502,150 @@
         }
 
         .link-label {
-            font-size: 1rem;
+            font-size: 0.98rem;
             font-weight: 800;
             color: #fff;
-            min-height: 1.3em;
+            min-height: 1.25em;
         }
 
         .link-note {
-            font-size: 0.82rem;
+            font-size: 0.8rem;
             color: var(--text-secondary);
             margin-top: 2px;
         }
 
         .link-arrow {
             color: var(--text-secondary);
-            font-size: 0.92rem;
-            transition: transform 0.2s ease;
+            font-size: 0.9rem;
+            transition: transform 0.2s ease, color 0.2s ease;
         }
 
-        .link-card.active-link:hover .link-arrow {
+        [dir="rtl"] .link-card.active-link:hover .link-arrow {
             transform: translateX(-4px);
+            color: var(--accent);
+        }
+
+        [dir="ltr"] .link-card.active-link:hover .link-arrow {
+            transform: translateX(4px);
+            color: var(--accent);
+        }
+
+        /* نافذة QR Code */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(4, 7, 15, 0.82);
+            backdrop-filter: blur(8px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            z-index: 2000;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .qr-modal {
+            width: 100%;
+            max-width: 360px;
+            background: linear-gradient(165deg, #111a2e, #090e1a);
+            border: 1px solid rgba(232, 195, 122, 0.35);
+            border-radius: 26px;
+            padding: 22px;
+            text-align: center;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
+        }
+
+        .qr-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px;
+        }
+
+        .qr-header h3 {
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: var(--gold);
+        }
+
+        .close-btn {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: 1px solid var(--border-subtle);
+            background: rgba(255, 255, 255, 0.06);
             color: #fff;
+            cursor: pointer;
+            font-size: 0.95rem;
+        }
+
+        .qr-canvas-box {
+            width: 220px;
+            height: 220px;
+            margin: 0 auto 14px;
+            padding: 12px;
+            background: #ffffff;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+        }
+
+        .qr-url-preview {
+            font-size: 0.74rem;
+            color: var(--text-secondary);
+            word-break: break-all;
+            direction: ltr;
+            margin-bottom: 14px;
+            background: rgba(255, 255, 255, 0.04);
+            padding: 8px 10px;
+            border-radius: 10px;
+        }
+
+        .qr-copy-btn {
+            width: 100%;
+            padding: 11px;
+            border-radius: 12px;
+            border: none;
+            background: linear-gradient(135deg, var(--gold), var(--gold-deep));
+            color: #0b0f19;
+            font-size: 0.92rem;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        /* إشعار عائم */
+        .toast {
+            position: fixed;
+            bottom: 22px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background: rgba(15, 23, 42, 0.95);
+            color: var(--gold);
+            border: 1px solid rgba(232, 195, 122, 0.4);
+            padding: 10px 18px;
+            border-radius: 999px;
+            font-size: 0.86rem;
+            font-weight: 700;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease, transform 0.25s ease;
+            z-index: 3000;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
         }
 
         .footer-note {
             text-align: center;
-            margin-top: 32px;
+            margin-top: 30px;
             font-size: 0.8rem;
             color: #64748b;
         }
@@ -415,19 +664,95 @@
     <div class="ambient-bg"></div>
     <div class="grid-overlay"></div>
 
+    <!-- شاشة الترحيب -->
+    <div class="splash-screen" id="splashScreen" aria-hidden="true">
+        <svg class="splash-emblem" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="goldGradSplash" x1="0" y1="0" x2="120" y2="120" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#f7e3ab"/>
+                    <stop offset="50%" stop-color="#d4a24c"/>
+                    <stop offset="100%" stop-color="#8c621d"/>
+                </linearGradient>
+            </defs>
+            <circle cx="60" cy="60" r="54" stroke="url(#goldGradSplash)" stroke-width="2.5" stroke-dasharray="6 4"/>
+            <circle cx="60" cy="60" r="46" stroke="url(#goldGradSplash)" stroke-width="1.2" opacity="0.6"/>
+            <path d="M60 8 L63 18 L60 22 L57 18 Z M60 112 L63 102 L60 98 L57 102 Z M8 60 L18 57 L22 60 L18 63 Z M112 60 L102 57 L98 60 L102 63 Z" fill="url(#goldGradSplash)"/>
+            <text x="60" y="69" text-anchor="middle" fill="url(#goldGradSplash)" font-family="Georgia, serif" font-size="36" font-weight="900">BH</text>
+        </svg>
+        <div class="splash-title" id="splashTitle">بن حواء</div>
+        <div class="splash-bar"><span></span></div>
+    </div>
+
     <main class="page-wrapper">
+        <!-- شريط الأدوات العلوي -->
+        <div class="top-toolbar">
+            <div class="toolbar-group">
+                <button class="tool-btn" id="langToggleBtn" type="button" aria-label="Switch Language">
+                    <i class="fa-solid fa-language"></i>
+                    <span id="langToggleLabel">English</span>
+                </button>
+            </div>
+            <div class="toolbar-group">
+                <button class="tool-btn" id="openQrBtn" type="button" aria-label="QR Code">
+                    <i class="fa-solid fa-qrcode"></i>
+                    <span data-i18n="qrBtn">QR</span>
+                </button>
+                <button class="tool-btn" id="shareBtn" type="button" aria-label="Share">
+                    <i class="fa-solid fa-share-nodes"></i>
+                    <span data-i18n="shareBtn">مشاركة</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- الهوية والشعار الذهبي BH -->
         <section class="profile-header">
-            <div class="avatar-ring">
-                <div class="avatar-inner">BH</div>
+            <div class="profile-cover">
+                <svg class="cover-wave" viewBox="0 0 600 100" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M0 70 Q90 35 180 65 T360 55 T600 40" fill="none" stroke="#e8c37a" stroke-width="1.2"/>
+                    <path d="M0 84 Q120 45 240 76 T480 60 T600 58" fill="none" stroke="#ff5a00" stroke-width="0.9" opacity="0.7"/>
+                    <path d="M0 52 Q150 20 300 48 T600 22" fill="none" stroke="#38bdf8" stroke-width="0.8" opacity="0.5"/>
+                </svg>
             </div>
-            <h1 class="profile-name">بن حواء</h1>
-            <div class="profile-handle">
-                <i class="fa-solid fa-at"></i>
-                <span>ben_hawa</span>
+            <div class="profile-body">
+                <div class="logo-emblem-wrap" title="بن حواء | ben_hawa">
+                    <div class="logo-emblem-inner">
+                        <!-- شعار BH الذهبي الداكن الخفيف -->
+                        <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="BH Logo">
+                            <defs>
+                                <linearGradient id="bhGold" x1="15" y1="15" x2="105" y2="105" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#f9e6b3"/>
+                                    <stop offset="50%" stop-color="#d7a64f"/>
+                                    <stop offset="100%" stop-color="#8b611b"/>
+                                </linearGradient>
+                                <linearGradient id="bhCyan" x1="25" y1="25" x2="95" y2="85" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#22d3ee"/>
+                                    <stop offset="100%" stop-color="#0284c7"/>
+                                </linearGradient>
+                            </defs>
+                            <rect width="120" height="120" fill="#060b14"/>
+                            <circle cx="60" cy="60" r="52" fill="none" stroke="url(#bhGold)" stroke-width="1.8" opacity="0.85"/>
+                            <circle cx="60" cy="60" r="46" fill="none" stroke="url(#bhGold)" stroke-width="0.8" stroke-dasharray="2 3" opacity="0.65"/>
+                            <!-- قوس موجي مستوحى من الشعار -->
+                            <path d="M35 30 Q60 17 85 30" fill="none" stroke="url(#bhCyan)" stroke-width="2.4" stroke-linecap="round"/>
+                            <path d="M44 37 Q60 28 76 37" fill="none" stroke="url(#bhGold)" stroke-width="2" stroke-linecap="round"/>
+                            <!-- جناح / منحنى عربي ناعم -->
+                            <path d="M27 72 C34 45 62 39 87 48 C71 50 56 62 46 82 C38 80 31 76 27 72Z" fill="url(#bhCyan)" opacity="0.3"/>
+                            <text x="60" y="75" text-anchor="middle" fill="url(#bhGold)" font-family="Georgia, serif" font-size="38" font-weight="900" letter-spacing="1">BH</text>
+                            <path d="M38 88 L82 88" stroke="url(#bhGold)" stroke-width="1.2" opacity="0.7"/>
+                            <circle cx="60" cy="88" r="2.6" fill="#f9e6b3"/>
+                        </svg>
+                    </div>
+                </div>
+                <h1 class="profile-name" data-i18n="profileName">بن حواء</h1>
+                <div class="profile-handle">
+                    <i class="fa-solid fa-at"></i>
+                    <span>ben_hawa</span>
+                </div>
+                <p class="profile-subtitle" data-i18n="profileSubtitle">منصاتي الرسمية وروابط التواصل المباشرة</p>
             </div>
-            <p class="profile-subtitle">منصاتي الرسمية وروابط التواصل المباشرة</p>
         </section>
 
+        <!-- بطاقة منصة مبروك -->
         <section class="mabrook-feature" aria-label="منصة مبروك">
             <div class="mabrook-top">
                 <div class="mabrook-logo-box" title="Mabrook">
@@ -444,9 +769,9 @@
                 <div class="mabrook-meta">
                     <div class="mabrook-badge">
                         <i class="fa-solid fa-bolt"></i>
-                        <span>حساب رسمي</span>
+                        <span data-i18n="officialBadge">حساب رسمي</span>
                     </div>
-                    <div class="mabrook-title">منصة مبروك</div>
+                    <div class="mabrook-title" data-i18n="mabrookTitle">منصة مبروك</div>
                     <div class="mabrook-user">@ben_hawa</div>
                 </div>
             </div>
@@ -454,90 +779,187 @@
             <div class="mabrook-actions">
                 <a id="mabrookProfileLink" class="btn-mabrook-primary" target="_blank" rel="noopener noreferrer">
                     <i class="fa-solid fa-user-check"></i>
-                    <span>حسابي في مبروك</span>
+                    <span data-i18n="mabrookProfileBtn">حسابي في مبروك</span>
                 </a>
                 <a id="mabrookDownloadLink" class="btn-mabrook-download" target="_blank" rel="noopener noreferrer">
                     <i class="fa-solid fa-download"></i>
-                    <span>تحميل تطبيق مبروك</span>
+                    <span data-i18n="mabrookDownloadBtn">تحميل تطبيق مبروك</span>
                 </a>
             </div>
         </section>
 
-        <div class="section-title">
-            <i class="fa-solid fa-share-nodes"></i>
-            <span>المنصات والتواصل</span>
+        <!-- فاصل موجات / خرائط -->
+        <div class="wave-divider">
+            <span class="divider-label">
+                <i class="fa-solid fa-compass"></i>
+                <span data-i18n="mainSectionTitle">المنصات والتواصل</span>
+            </span>
+            <svg class="divider-wave-line" viewBox="0 0 240 16" preserveAspectRatio="none">
+                <path d="M0 8 Q15 2 30 8 T60 8 T90 8 T120 8 T150 8 T180 8 T210 8 T240 8" fill="none" stroke="#e8c37a" stroke-width="1.2" opacity="0.55"/>
+            </svg>
         </div>
         <section class="links-list" id="mainLinks"></section>
 
-        <div class="section-title">
-            <i class="fa-solid fa-layer-group"></i>
-            <span>منصات ومواقع إضافية</span>
+        <!-- فاصل موجات / خرائط للمنصات الإضافية -->
+        <div class="wave-divider">
+            <span class="divider-label">
+                <i class="fa-solid fa-layer-group"></i>
+                <span data-i18n="extraSectionTitle">منصات ومواقع إضافية</span>
+            </span>
+            <svg class="divider-wave-line" viewBox="0 0 240 16" preserveAspectRatio="none">
+                <path d="M0 8 Q20 14 40 8 T80 8 T120 8 T160 8 T200 8 T240 8" fill="none" stroke="#38bdf8" stroke-width="1.2" opacity="0.5"/>
+            </svg>
         </div>
         <section class="links-list" id="extraLinks"></section>
 
-        <footer class="footer-note">بن حواء · ben_hawa</footer>
+        <footer class="footer-note" data-i18n="footerNote">بن حواء · ben_hawa</footer>
     </main>
 
+    <!-- نافذة QR Code -->
+    <div class="modal-overlay" id="qrModal" role="dialog" aria-modal="true" aria-labelledby="qrTitle">
+        <div class="qr-modal">
+            <div class="qr-header">
+                <h3 id="qrTitle" data-i18n="qrModalTitle">رمز QR لرابط البايو</h3>
+                <button class="close-btn" id="closeQrBtn" type="button" aria-label="Close">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="qr-canvas-box" id="qrCodeContainer"></div>
+            <div class="qr-url-preview" id="qrUrlText"></div>
+            <button class="qr-copy-btn" id="copyBioBtn" type="button" data-i18n="copyLinkBtn">نسخ رابط البايو</button>
+        </div>
+    </div>
+
+    <div class="toast" id="toastMsg"></div>
+
+    <!-- مكتبة خفيفة لتوليد QR محلياً على المتصفح بدون إرسال الرابط لخادم خارجي -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
     <script>
+        /**
+         * إعدادات الصفحة المركزية (عدّل الروابط والأسماء من هنا فقط)
+         */
         const SITE_CONFIG = {
+            bioUrl: "https://pubgrivals7-png.github.io/-/roabt.html",
+            defaultLang: "ar",
             mabrook: {
                 profileUrl: "https://mabrook.onelink.me/9jCj?pid=user_share&c=profile&af_xp=social&deep_link_value=p%2Fben_hawa&deep_link_sub1=profile&deep_link_sub2=01a2a1a5-d617-7f06-afff-3e0d5a7f0d26&af_web_dp=https%3A%2F%2Fmabrook.ai%2Fp%2Fben_hawa",
                 downloadUrl: "https://mabrook.onelink.me/9jCj?pid=af_app_invites&c=referral&af_xp=referral&deep_link_value=r%2FBE8YKE&deep_link_sub1=referral&deep_link_sub2=01a2a1a5-d617-7f06-afff-3e0d5a7f0d26&af_web_dp=https%3A%2F%2Fmabrook.ai%2Fr%2FBE8YKE"
             },
             mainPlatforms: [
                 {
-                    label: "تيك توك",
-                    note: "@ben_hawa",
+                    labelAr: "تيك توك", labelEn: "TikTok",
+                    noteAr: "@ben_hawa", noteEn: "@ben_hawa",
                     iconClass: "fa-brands fa-tiktok",
-                    iconStyle: "icon-tiktok",
+                    accent: "#ff0050",
                     url: "https://www.tiktok.com/@ben_hawa?_r=1&_t=ZS-9CWn85GcS4S"
                 },
                 {
-                    label: "واتساب",
-                    note: "تواصل مباشر",
+                    labelAr: "يوتيوب", labelEn: "YouTube",
+                    noteAr: "@ben_haway", noteEn: "@ben_haway",
+                    iconClass: "fa-brands fa-youtube",
+                    accent: "#ff0033",
+                    url: "https://youtube.com/@ben_haway?si=Qb2wnmdhPe9gNLNe"
+                },
+                {
+                    labelAr: "واتساب", labelEn: "WhatsApp",
+                    noteAr: "تواصل مباشر", noteEn: "Direct chat",
                     iconClass: "fa-brands fa-whatsapp",
-                    iconStyle: "icon-whatsapp",
+                    accent: "#25d366",
                     url: "https://wa.me/967777876284"
                 },
                 {
-                    label: "فيسبوك",
-                    note: "صفحتي على فيسبوك",
-                    iconClass: "fa-brands fa-facebook-f",
-                    iconStyle: "icon-facebook",
-                    url: "https://www.facebook.com/share/1GxbjBChYi/"
+                    labelAr: "تيليجرام", labelEn: "Telegram",
+                    noteAr: "@Ben_Hawa2", noteEn: "@Ben_Hawa2",
+                    iconClass: "fa-brands fa-telegram",
+                    accent: "#26a5e4",
+                    url: "https://t.me/Ben_Hawa2"
                 },
                 {
-                    label: "سناب شات",
-                    note: "",
+                    labelAr: "سناب شات", labelEn: "Snapchat",
+                    noteAr: "bnhaoa7778", noteEn: "bnhaoa7778",
                     iconClass: "fa-brands fa-snapchat",
-                    iconStyle: "icon-snapchat",
-                    url: ""
+                    accent: "#fffc00",
+                    url: "https://www.snapchat.com/add/bnhaoa7778?share_id=0hrtEFSdzfw&locale=ar-EG"
                 },
                 {
-                    label: "انستغرام",
-                    note: "",
+                    labelAr: "انستغرام", labelEn: "Instagram",
+                    noteAr: "@ben_hawa7", noteEn: "@ben_hawa7",
                     iconClass: "fa-brands fa-instagram",
-                    iconStyle: "icon-instagram",
-                    url: ""
+                    accent: "#e1306c",
+                    url: "https://www.instagram.com/ben_hawa7?jplx=MWxiM2dyM21waXRpaw=="
                 },
                 {
-                    label: "إكس (X)",
-                    note: "",
+                    labelAr: "إكس (X)", labelEn: "X (Twitter)",
+                    noteAr: "@Lotfi_Hawa", noteEn: "@Lotfi_Hawa",
                     iconClass: "fa-brands fa-x-twitter",
-                    iconStyle: "icon-x",
-                    url: ""
+                    accent: "#e2e8f0",
+                    url: "https://x.com/Lotfi_Hawa"
+                },
+                {
+                    labelAr: "فيسبوك", labelEn: "Facebook",
+                    noteAr: "صفحتي على فيسبوك", noteEn: "Facebook Page",
+                    iconClass: "fa-brands fa-facebook-f",
+                    accent: "#1877f2",
+                    url: "https://www.facebook.com/share/1GxbjBChYi/"
                 }
             ],
             extraSlots: [
-                { label: "", note: "", iconClass: "fa-solid fa-link", iconStyle: "icon-extra", url: "" },
-                { label: "", note: "", iconClass: "fa-solid fa-globe", iconStyle: "icon-extra", url: "" },
-                { label: "", note: "", iconClass: "fa-solid fa-plus", iconStyle: "icon-extra", url: "" },
-                { label: "", note: "", iconClass: "fa-solid fa-plus", iconStyle: "icon-extra", url: "" }
+                { labelAr: "", labelEn: "", noteAr: "", noteEn: "", iconClass: "fa-solid fa-link", accent: "#64748b", url: "" },
+                { labelAr: "", labelEn: "", noteAr: "", noteEn: "", iconClass: "fa-solid fa-globe", accent: "#64748b", url: "" },
+                { labelAr: "", labelEn: "", noteAr: "", noteEn: "", iconClass: "fa-solid fa-plus", accent: "#64748b", url: "" },
+                { labelAr: "", labelEn: "", noteAr: "", noteEn: "", iconClass: "fa-solid fa-plus", accent: "#64748b", url: "" }
             ]
         };
 
+        const I18N = {
+            ar: {
+                profileName: "بن حواء",
+                profileSubtitle: "منصاتي الرسمية وروابط التواصل المباشرة",
+                officialBadge: "حساب رسمي",
+                mabrookTitle: "منصة مبروك",
+                mabrookProfileBtn: "حسابي في مبروك",
+                mabrookDownloadBtn: "تحميل تطبيق مبروك",
+                mainSectionTitle: "المنصات والتواصل",
+                extraSectionTitle: "منصات ومواقع إضافية",
+                qrBtn: "QR",
+                shareBtn: "مشاركة",
+                qrModalTitle: "رمز QR لرابط البايو",
+                copyLinkBtn: "نسخ رابط البايو",
+                copiedMsg: "تم نسخ الرابط بنجاح",
+                footerNote: "بن حواء · ben_hawa",
+                toggleLabel: "English"
+            },
+            en: {
+                profileName: "Ben Hawa",
+                profileSubtitle: "Official platforms & direct contact links",
+                officialBadge: "Official",
+                mabrookTitle: "Mabrook Platform",
+                mabrookProfileBtn: "My Mabrook Profile",
+                mabrookDownloadBtn: "Download Mabrook App",
+                mainSectionTitle: "Platforms & Contact",
+                extraSectionTitle: "More Links & Sites",
+                qrBtn: "QR",
+                shareBtn: "Share",
+                qrModalTitle: "Bio Link QR Code",
+                copyLinkBtn: "Copy Bio Link",
+                copiedMsg: "Link copied successfully",
+                footerNote: "Ben Hawa · ben_hawa",
+                toggleLabel: "عربي"
+            }
+        };
+
+        let currentLang = SITE_CONFIG.defaultLang || "ar";
+
+        // إخفاء شاشة الترحيب بسلاسة
+        window.addEventListener("load", () => {
+            setTimeout(() => {
+                document.getElementById("splashScreen").classList.add("hide");
+            }, 950);
+        });
+
         document.getElementById("mabrookProfileLink").href = SITE_CONFIG.mabrook.profileUrl;
         document.getElementById("mabrookDownloadLink").href = SITE_CONFIG.mabrook.downloadUrl;
+        document.getElementById("qrUrlText").textContent = SITE_CONFIG.bioUrl;
 
         function renderSlots(containerId, items) {
             const container = document.getElementById(containerId);
@@ -547,6 +969,7 @@
                 const hasUrl = Boolean(item.url && item.url.trim() !== "");
                 const el = document.createElement(hasUrl ? "a" : "div");
                 el.className = `link-card ${hasUrl ? "active-link" : "empty-slot"}`;
+                el.style.setProperty("--accent", item.accent || "#e8c37a");
 
                 if (hasUrl) {
                     el.href = item.url;
@@ -554,36 +977,104 @@
                     el.rel = "noopener noreferrer";
                 }
 
-                const labelHtml = item.label
-                    ? `<div class="link-label">${item.label}</div>`
-                    : `<div class="link-label"></div>`;
-
-                const noteHtml = item.note
-                    ? `<div class="link-note">${item.note}</div>`
-                    : "";
-
-                const arrowHtml = hasUrl
-                    ? `<i class="fa-solid fa-arrow-up-left link-arrow"></i>`
-                    : "";
+                const label = currentLang === "ar" ? item.labelAr : item.labelEn;
+                const note = currentLang === "ar" ? item.noteAr : item.noteEn;
+                const arrowDir = currentLang === "ar" ? "fa-arrow-up-left" : "fa-arrow-up-right";
 
                 el.innerHTML = `
-                    <div class="link-icon ${item.iconStyle || "icon-extra"}">
+                    <div class="link-icon">
                         <i class="${item.iconClass || "fa-solid fa-link"}"></i>
                     </div>
                     <div class="link-content">
-                        ${labelHtml}
-                        ${noteHtml}
+                        <div class="link-label">${label || ""}</div>
+                        ${note ? `<div class="link-note">${note}</div>` : ""}
                     </div>
-                    ${arrowHtml}
+                    ${hasUrl ? `<i class="fa-solid ${arrowDir} link-arrow"></i>` : ""}
                 `;
-
                 container.appendChild(el);
             });
         }
 
-        renderSlots("mainLinks", SITE_CONFIG.mainPlatforms);
-        renderSlots("extraLinks", SITE_CONFIG.extraSlots);
+        function applyLanguage(lang) {
+            currentLang = lang;
+            const dict = I18N[lang];
+            document.documentElement.lang = lang;
+            document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+            document.getElementById("langToggleLabel").textContent = dict.toggleLabel;
+            document.getElementById("splashTitle").textContent = dict.profileName;
+
+            document.querySelectorAll("[data-i18n]").forEach((node) => {
+                const key = node.getAttribute("data-i18n");
+                if (dict[key]) node.textContent = dict[key];
+            });
+
+            renderSlots("mainLinks", SITE_CONFIG.mainPlatforms);
+            renderSlots("extraLinks", SITE_CONFIG.extraSlots);
+        }
+
+        document.getElementById("langToggleBtn").addEventListener("click", () => {
+            applyLanguage(currentLang === "ar" ? "en" : "ar");
+        });
+
+        function showToast(text) {
+            const toast = document.getElementById("toastMsg");
+            toast.textContent = text;
+            toast.classList.add("show");
+            setTimeout(() => toast.classList.remove("show"), 2000);
+        }
+
+        function copyBioLink() {
+            navigator.clipboard.writeText(SITE_CONFIG.bioUrl).then(() => {
+                showToast(I18N[currentLang].copiedMsg);
+            }).catch(() => {
+                showToast(SITE_CONFIG.bioUrl);
+            });
+        }
+
+        document.getElementById("copyBioBtn").addEventListener("click", copyBioLink);
+
+        document.getElementById("shareBtn").addEventListener("click", async () => {
+            if (navigator.share) {
+                try {
+                    await navigator.share({
+                        title: I18N[currentLang].profileName,
+                        url: SITE_CONFIG.bioUrl
+                    });
+                } catch (e) {}
+            } else {
+                copyBioLink();
+            }
+        });
+
+        // توليد QR محلياً داخل النافذة المنبثقة
+        let qrGenerated = false;
+        const qrModal = document.getElementById("qrModal");
+
+        document.getElementById("openQrBtn").addEventListener("click", () => {
+            qrModal.classList.add("active");
+            if (!qrGenerated && typeof QRCode !== "undefined") {
+                new QRCode(document.getElementById("qrCodeContainer"), {
+                    text: SITE_CONFIG.bioUrl,
+                    width: 196,
+                    height: 196,
+                    colorDark: "#060911",
+                    colorLight: "#ffffff",
+                    correctLevel: QRCode.CorrectLevel.H
+                });
+                qrGenerated = true;
+            }
+        });
+
+        document.getElementById("closeQrBtn").addEventListener("click", () => {
+            qrModal.classList.remove("active");
+        });
+
+        qrModal.addEventListener("click", (e) => {
+            if (e.target === qrModal) qrModal.classList.remove("active");
+        });
+
+        // تشغيل اللغة الافتراضية (العربية)
+        applyLanguage(currentLang);
     </script>
-    
 </body>
 </html>
